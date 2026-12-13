@@ -186,6 +186,8 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 @media(max-height:480px) and (orientation:landscape){.abre{min-height:330px}.chama{bottom:24px}.chama p{margin:8px 0 12px}h1{font-size:32px}.poste b{font-size:88px}.poste{width:72px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.chuva span{animation:none;transform:translateY(var(--pa)) rotate(180deg)}}
 </style>
+<script>/* foto que falha no 4G tenta de novo até 3 vezes */
+addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const n=+(i.dataset.t||0);if(n>2)return;i.dataset.t=n+1;const u=new URL(i.src);u.searchParams.set("r",n+1);setTimeout(()=>{i.src=u.href},700*(n+1))},true)</script>
 </head>
 <body>
 <header class="topo"><div class="wrap">
