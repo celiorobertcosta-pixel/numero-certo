@@ -277,7 +277,7 @@ function link(q){ const u = new URL(location.href); u.search = q; u.hash = ""; r
 const linkTenis = p => new URL(`p/${cod(p).toLowerCase()}/`, location.href.split(/[?#]/)[0]).href;
 const noAr = () => location.protocol.startsWith("http") && !/^(localhost|127\.)/.test(location.hostname);
 async function copiar(t, ok){ try { await navigator.clipboard.writeText(t); avisar(ok); } catch { prompt("Copie o texto abaixo:", t); } }
-const zap = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
+const zap = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(window.notaGrupo ? notaGrupo(t) : t)}`;
 
 /* Pix copia e cola no padrão do Banco Central, já com o valor do pedido */
 function pix(valor, ref){
@@ -412,5 +412,6 @@ if (window.PRODUTOS_LOJA) $("#demo").remove();
 lista(); centraliza();
 const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);
 </script>
+<script src="grupo.js"></script>
 </body>
 </html>
