@@ -223,6 +223,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 <dialog id="sacola" aria-label="Sacola"></dialog>
 <div class="aviso" id="aviso" role="status"></div>
 
+<script>document.write('<script src="produtos.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 const LOJA = {
@@ -231,7 +232,7 @@ const LOJA = {
 };
 /* fotos: endereço completo, "fotos/arquivo.jpg" ou código do Unsplash · alt: altura da foto no mosaico (1 = quadrada)
    num: [do, até] · falta: números esgotados */
-/* produtos.js vem da planilha (Atualizar loja.bat); sem ele, aparecem estes exemplos */
+/* produtos.js vem das pastas do Drive (Atualizar modelos.bat); sem fotos lá, aparecem estes exemplos */
 const PRODUTOS = window.PRODUTOS_LOJA || [
  {id:1,nome:"Neve",tipo:"Casual",v:189.9,num:[34,44],falta:[36],alt:1.35,fotos:["1608379743498-ac08f6d022ba","1608384177866-0bca0d225435"]},
  {id:2,nome:"Brasa",tipo:"Corrida",v:219.9,num:[34,45],falta:[41],alt:1.15,fotos:["1631087606988-a6be38fccaf6","1631542156377-473540702434"]},
@@ -250,7 +251,7 @@ const PRODUTOS = window.PRODUTOS_LOJA || [
 ];
 
 const $ = s => document.querySelector(s);
-const foto = f => `demo/${f}.jpg`;
+const foto = f => /[./]/.test(f) ? f : `demo/${f}.jpg`;
 const cod = p => p.cod || "NC-" + String(p.id).padStart(2, "0");
 const brl = n => n.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 const grava = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
