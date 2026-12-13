@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Número Certo">
+<meta name="theme-color" content="#0b0b0c">
+<title>Número Certo · Tênis do 18 ao 49</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Número Certo · Tênis do 18 ao 49">
+<meta property="og:description" content="Demonstração. Escolha seu número, toque na foto e peça pelo WhatsApp.">
+<meta property="og:image" content="https://celiorobertcosta-pixel.github.io/numero-certo/demo/1631087606988-a6be38fccaf6.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1250">
+<meta property="og:url" content="https://celiorobertcosta-pixel.github.io/numero-certo/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="description" content="Escolha seu número, toque na foto e peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#0b0b0c;--carvao:#19191c;--fio:#34343a;--branco:#fff;--cinza:#b4b4bd;--verm:#e5000f;--verm-esc:#b8000c;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--preto);color:var(--branco);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body:has(dialog[open]){overflow:hidden}
+input,select{-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%)!important;background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;padding-right:38px!important}
+button{cursor:pointer;border:0;background:none;padding:0}
+img{display:block;width:100%}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{width:min(1480px,100% - 48px);margin-inline:auto}
+h1,h2,h3{line-height:1;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+
+.topo{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:20;background:var(--preto)}
+.topo .wrap{display:flex;align-items:center;gap:10px;height:66px}
+.marca{font-weight:900;font-stretch:125%;font-size:19px;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+.marca i{font-style:normal;color:#ff3b3b}
+.topo button{min-height:44px;padding:0 16px;border-radius:8px;font-weight:680;white-space:nowrap}
+.topo button:hover{background:var(--carvao)}
+.topo .sac{background:#fff;color:#000}.topo .sac:hover{background:#ddd}
+
+/* abertura */
+.abre{position:relative;height:min(660px,calc(100svh - 66px - 110px));min-height:480px;overflow:hidden}
+.chuva{position:absolute;inset:0}
+.chuva span{position:absolute;top:0;writing-mode:vertical-rl;font-weight:600;line-height:1;white-space:nowrap;animation:sobe linear infinite;will-change:transform}
+@keyframes sobe{from{transform:translateY(var(--de)) rotate(180deg)}to{transform:translateY(-110%) rotate(180deg)}}
+.abre .wrap{position:relative;height:100%}
+.poste{position:absolute;left:43%;top:0;bottom:0;width:clamp(80px,min(9.3vw,16svh),152px);display:flex;flex-direction:column;align-items:stretch}
+.poste b{writing-mode:vertical-rl;font-weight:900;font-stretch:125%;font-size:clamp(100px,min(11.6vw,20svh),190px);line-height:.79;letter-spacing:-.045em;align-self:center;padding:26px 0 18px;text-transform:uppercase}
+.poste i{flex:1;background:var(--verm);min-height:60px}
+.chama{position:absolute;left:0;bottom:56px;width:40%;z-index:2}
+h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spacing:-.03em}
+.chama p{margin:18px 0 26px;font-size:18px;color:#e2e2e8;max-width:32ch}
+.heroi{position:absolute;right:-1%;top:0;bottom:0;width:44%;display:block;mix-blend-mode:lighten}
+.heroi img{height:100%;object-fit:cover;object-position:50% 46%;filter:contrast(1.2) brightness(.93);transition:transform .5s}
+.heroi:hover img{transform:scale(1.03)}
+.bt{min-height:50px;padding:0 24px;border-radius:8px;font-weight:760;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.bt.v{background:var(--verm);color:#fff}.bt.v:hover{background:var(--verm-esc)}
+.bt.b{background:#fff;color:#000}.bt.b:hover{background:#ddd}
+.bt.o{border:1.5px solid #74747e}.bt.o:hover{border-color:#fff}
+.bt:disabled{background:var(--fio);color:var(--cinza);cursor:not-allowed}
+
+/* faixa vermelha dos números */
+.regua{background:var(--verm)}
+.regua .wrap{padding:18px 0;display:flex;gap:18px;align-items:center}
+.regua h2{font-size:17px;font-weight:800;flex:none}
+.trilho{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:4px;flex:1;scroll-snap-type:x proximity}
+.trilho button{flex:1 0 46px;height:46px;border-radius:8px;font-weight:800;font-size:17px;background:rgba(0,0,0,.26);scroll-snap-align:center}
+.trilho button:hover{background:rgba(0,0,0,.5)}
+.trilho button[aria-pressed=true]{background:#fff;color:#000}
+.regua .med{flex:none;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* mosaico */
+.cat{padding:44px 0 90px}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.cab h2{font-size:clamp(28px,3.4vw,46px);font-weight:880;font-stretch:115%;letter-spacing:-.025em}
+.cab p{color:var(--cinza);margin-top:8px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.tipos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;max-width:100%}
+.tipos button{min-height:46px;padding:0 17px;border-radius:8px;background:var(--carvao);font-weight:650;white-space:nowrap}
+.tipos button:hover{background:var(--fio)}
+.tipos button[aria-pressed=true]{background:#fff;color:#000}
+.filtros input,.filtros select,.campo input,.campo select{height:46px;border:1.5px solid #74747e;border-radius:8px;background:var(--carvao);padding:0 14px;font-size:16px}
+.filtros input{flex:1 1 200px;min-width:0;align-self:center}.filtros select{align-self:center}
+::placeholder{color:var(--cinza);opacity:1}
+.mosaico{display:flex;gap:16px;align-items:flex-start}
+.col{flex:1;min-width:0;display:grid;gap:26px}
+.pin{position:relative}
+.pin .foto{display:block;width:100%;border-radius:16px;overflow:hidden;background:var(--carvao)}
+.pin .foto img{object-fit:cover;transition:transform .45s}
+@media(hover:hover){.pin:hover .foto img{transform:scale(1.04)}}
+.guarda{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.guarda svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2}
+.guarda[aria-pressed=true]{background:var(--verm);color:#fff}.guarda[aria-pressed=true] svg{fill:currentColor}
+.pin .txt{padding:11px 2px 0}
+.pin h3{font-size:17px;font-weight:720}
+.pin small{color:var(--cinza);font-size:14px}
+.pin .linha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.pin .linha b{font-size:19px;font-weight:820}
+.quero{min-height:44px;padding:0 15px;border-radius:8px;background:var(--verm);font-weight:740;white-space:nowrap;font-size:15px}
+.quero:hover{background:var(--verm-esc)}
+.vazio{width:100%;padding:64px 20px;text-align:center;background:var(--carvao);border-radius:16px}
+.vazio p{color:var(--cinza);margin:10px 0 20px}
+footer{border-top:1px solid var(--fio);padding:30px 0 calc(30px + env(safe-area-inset-bottom));color:var(--cinza);font-size:15px}
+
+/* janelas */
+dialog{border:0;padding:0;background:#141416;color:#fff}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+#prod,#med{margin:auto;width:min(1040px,100% - 28px);max-height:94dvh;border-radius:20px;overflow:auto}
+#med{width:min(460px,100% - 28px);padding:26px}
+.ficha{display:grid;grid-template-columns:1.05fr 1fr}
+.gal{padding:16px}
+.gal .g{aspect-ratio:1/1.05;object-fit:cover;border-radius:14px}
+.minis{display:flex;gap:8px;margin-top:8px}
+.minis button{width:68px;height:68px;border-radius:10px;overflow:hidden;border:3px solid transparent}
+.minis button[aria-pressed=true]{border-color:#fff}
+.minis img{height:100%;object-fit:cover}
+.info{padding:26px 28px 24px 14px}
+.l1{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.info h2,#med h2,#sacola h2{font-size:30px;font-weight:880;font-stretch:112%;letter-spacing:-.02em}
+.x{width:44px;height:44px;border-radius:50%;background:var(--fio);font-size:22px;line-height:1;flex:none}.x:hover{background:#4a4a52}
+.info .tipo{color:var(--cinza);margin-top:6px}
+.info .valor{font-size:32px;font-weight:860;margin-top:12px}
+.rot{font-weight:720;margin:18px 0 8px}
+.tam{display:flex;flex-wrap:wrap;gap:6px}
+.tam button{width:50px;height:46px;border-radius:8px;border:1.5px solid #74747e;font-weight:740}
+.tam button:hover:not(:disabled){border-color:#fff}
+.tam button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.tam button:disabled{border-color:var(--fio);color:#8d8d97;text-decoration:line-through;cursor:not-allowed}
+.acoes{display:grid;gap:9px;margin-top:22px}
+.acoes .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mais{padding:8px 16px 22px}
+.mais h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.mais div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mais button{text-align:left;font-weight:650;font-size:15px}
+.mais img{aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:6px}
+#sacola{margin:0 0 0 auto;width:min(450px,100%);height:100dvh;max-height:none;max-width:none}
+#sacola[open]{display:flex;flex-direction:column}
+#sacola .l1{padding:calc(18px + env(safe-area-inset-top)) 22px 18px;align-items:center;border-bottom:1px solid var(--fio)}
+.rola{flex:1;overflow:auto;padding:0 22px 22px}
+.li{display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--fio)}
+.li img{height:78px;object-fit:cover;border-radius:10px}
+.li small{display:block;color:var(--cinza);font-size:14px}
+.qtd{display:inline-flex;align-items:center;border:1.5px solid #74747e;border-radius:8px;margin-top:7px}
+.qtd button{width:40px;height:40px;font-size:19px;font-weight:700}.qtd span{min-width:24px;text-align:center;font-weight:720}
+.campo{display:grid;gap:6px;margin-top:15px;font-weight:660;font-size:15px}
+.campo input,.campo select{font-weight:400;width:100%}
+.pe{border-top:1px solid var(--fio);padding:16px 22px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;align-items:baseline}.tot b{font-size:27px;font-weight:860}
+.erro{color:#ff8a8a;font-weight:640;font-size:15px}
+.aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#fff;color:#000;padding:13px 20px;border-radius:8px;font-weight:680;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:820px){
+  .wrap{width:calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+  .marca{font-size:15px;font-stretch:115%}.topo .wrap{gap:2px;height:60px}.topo button{padding:0 11px;font-size:15px}
+  .abre{height:min(590px,calc(100svh - 60px - 100px));min-height:470px}
+  .poste{left:0;width:92px;bottom:0}.poste b{font-size:118px;padding-top:14px}
+  .heroi{width:76%;right:-6%;bottom:30%}
+  .chama{left:112px;width:auto;right:0;bottom:24px}
+  h1{font-size:33px}.chama p{font-size:16px;margin:10px 0 16px}
+  .regua .wrap{flex-wrap:wrap;gap:4px 14px;padding:12px 0 14px;justify-content:space-between}
+  .trilho{order:3;flex:1 0 100%}.trilho button{flex:0 0 50px}
+  .mosaico{gap:10px}.col{gap:22px}
+  .pin h3{font-size:16px}.pin .linha{display:grid;grid-template-columns:1fr}.quero{width:100%}
+  .filtros input{flex-basis:140px}
+  .ficha{grid-template-columns:1fr}.gal{padding:12px 12px 0}.gal .g{aspect-ratio:1/.82}.info{padding:16px 18px 18px}
+  .minis button{width:54px;height:54px}
+  .mais div{grid-template-columns:1fr 1fr}
+  /* no celular a ficha sobe de baixo e o botão de pedir fica sempre à mão */
+  #prod{width:100%;max-width:none;margin:auto 0 0;max-height:94dvh;border-radius:20px 20px 0 0}
+  .info .acoes{position:sticky;bottom:0;background:#141416;margin:14px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .info{padding-bottom:0}.tam button{width:auto;min-width:48px;flex:1 0 48px;max-width:64px}
+}
+@media(max-width:350px){
+  .marca{font-size:13px;font-stretch:100%}.topo button{padding:0 8px;font-size:14px}
+  .poste{width:72px}.poste b{font-size:92px}.chama{left:86px}h1{font-size:27px}
+}
+@media(max-height:480px) and (orientation:landscape){.abre{min-height:330px}.chama{bottom:24px}.chama p{margin:8px 0 12px}h1{font-size:32px}.poste b{font-size:88px}.poste{width:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.chuva span{animation:none;transform:translateY(var(--pa)) rotate(180deg)}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#inicio">Número<i> Certo</i></a>
+  <button id="verGuard">Guardados <span class="num" id="qGuard"></span></button>
+  <button class="sac" id="abreSac">Sacola <span class="num" id="qSac"></span></button>
+</div></header>
+<main id="inicio">
+<section class="abre">
+  <div class="chuva" id="chuva" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="poste" aria-hidden="true"><b>Pisa</b><i></i></div>
+    <button class="heroi" id="heroi" aria-label="Ver tênis em destaque"></button>
+    <div class="chama"><h1>Qual é o seu número?</h1><p>Escolha na faixa vermelha. Gostou, toca na foto e pede.</p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
+  </div>
+</section>
+<section class="regua" aria-label="Escolha seu número"><div class="wrap">
+  <h2>Meu número</h2><div class="trilho num" id="trilho"></div><button class="med" id="abreMed">Não sei o meu</button>
+</div></section>
+<section class="cat" id="catalogo"><div class="wrap">
+  <div class="cab"><div><h2 id="titulo"></h2><p id="conta" aria-live="polite"></p></div><button class="bt o" id="copiaLink"></button></div>
+  <div class="filtros"><div class="tipos" id="tipos" role="group" aria-label="Tipo"></div>
+    <input id="busca" type="search" placeholder="Buscar nome ou código" aria-label="Buscar nome ou código">
+    <select id="ordem" aria-label="Ordenar"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
+  <div class="mosaico" id="mosaico"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Número Certo. <span id="demo">Demonstração: nome, produtos e preços são exemplos. Fotos: Unsplash.</span></div></footer>
+<dialog id="prod" aria-label="Detalhes do tênis"></dialog>
+<dialog id="med" aria-labelledby="mT"><div class="l1"><h2 id="mT">Meça seu pé</h2><button class="x" data-fecha aria-label="Fechar">×</button></div>
+  <p style="margin-top:12px">Pise numa folha com o calcanhar na parede, marque a ponta do dedo maior e meça em centímetros.</p>
+  <label class="campo">Comprimento do pé (cm)<input id="cmIn" type="text" inputmode="decimal" placeholder="Ex.: 25,5"></label>
+  <p id="medR" style="margin:16px 0;font-size:18px;font-weight:700" aria-live="polite"></p>
+  <button class="bt v" id="usaMed" style="width:100%" disabled>Ver tênis nesse número</button></dialog>
+<dialog id="sacola" aria-label="Sacola"></dialog>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const LOJA = {
+  whatsapp: "",   // ex.: "5562999999999". Vazio = o WhatsApp pergunta para quem enviar
+  pix: { chave: "", nome: "", cidade: "GOIANIA" }  // celular com +55, CPF/CNPJ só números. Vazio = pedido vai sem Pix
+};
+/* fotos: endereço completo, "fotos/arquivo.jpg" ou código do Unsplash · alt: altura da foto no mosaico (1 = quadrada)
+   num: [do, até] · falta: números esgotados */
+/* produtos.js vem da planilha (Atualizar loja.bat); sem ele, aparecem estes exemplos */
+const PRODUTOS = window.PRODUTOS_LOJA || [
+ {id:1,nome:"Neve",tipo:"Casual",v:189.9,num:[34,44],falta:[36],alt:1.35,fotos:["1608379743498-ac08f6d022ba","1608384177866-0bca0d225435"]},
+ {id:2,nome:"Brasa",tipo:"Corrida",v:219.9,num:[34,45],falta:[41],alt:1.15,fotos:["1631087606988-a6be38fccaf6","1631542156377-473540702434"]},
+ {id:3,nome:"Areia",tipo:"Casual",v:199.9,num:[34,43],falta:[],alt:.95,fotos:["1603808033192-082d6919d3e1","1603808033587-935942847de4","1603808033176-9d134e6f2c74"]},
+ {id:4,nome:"Impulso",tipo:"Corrida",v:249.9,num:[37,48],falta:[39],alt:1.4,fotos:["1726133812290-1fcc8a0658a4"]},
+ {id:5,nome:"Breu",tipo:"Casual",v:179.9,num:[35,46],falta:[],alt:1.45,fotos:["1632497775897-815042a13216"]},
+ {id:6,nome:"Quintal",tipo:"Infantil",v:109.9,num:[18,27],falta:[22],alt:1.05,fotos:["1678192568478-9488ee55def6","1678192569393-c7aff066e5bd"]},
+ {id:7,nome:"Arena",tipo:"Casual",v:229.9,num:[34,45],falta:[44],alt:1.3,fotos:["1620989928625-08536e746255"]},
+ {id:8,nome:"Caixa Verde",tipo:"Casual",v:209.9,num:[34,44],falta:[],alt:1.2,fotos:["1727061180303-d91cdeca6f9c"]},
+ {id:9,nome:"Estrela",tipo:"Infantil",v:99.9,num:[18,30],falta:[25],alt:1.2,fotos:["1790437794529-a844673b579a"]},
+ {id:10,nome:"Cimento",tipo:"Casual",v:239.9,num:[36,49],falta:[],alt:1.4,fotos:["1621665421571-2d325f9c7c6a"]},
+ {id:11,nome:"Menta",tipo:"Casual",v:169.9,num:[34,42],falta:[38],alt:.85,fotos:["1586556694812-fdae68467216"]},
+ {id:12,nome:"Giz",tipo:"Casual",v:189.9,num:[34,47],falta:[],alt:1.3,fotos:["1636262900147-fb56689b61c5"]},
+ {id:13,nome:"Noite",tipo:"Corrida",v:199.9,num:[37,49],falta:[43],alt:1,fotos:["1580750809045-46b9aba1dd24"]},
+ {id:14,nome:"Bolha",tipo:"Infantil",v:119.9,num:[20,33],falta:[28],alt:.9,fotos:["1624958797025-b119e2fa2b53"]}
+];
+
+const $ = s => document.querySelector(s);
+const foto = f => `demo/${f}.jpg`;
+const cod = p => p.cod || "NC-" + String(p.id).padStart(2, "0");
+const brl = n => n.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const grava = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const pega = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const achar = id => PRODUTOS.find(p => p.id === id);
+const tem = (p, n) => n >= p.num[0] && n <= p.num[1] && !p.falta.includes(n);
+const valido = n => Number.isInteger(n) && n >= 18 && n <= 49;
+const numDe = cm => Math.round((cm + 1.5) * 1.5 - 2);
+const limpa = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3Z"/></svg>';
+
+const par = new URLSearchParams(location.search), nUrl = Number(par.get("n"));
+let numero = valido(nUrl) ? nUrl : pega("nc2_num", null); if (!valido(numero)) numero = null;
+let tipo = "", soGuard = false;
+let guard = pega("nc2_guard", []).filter(achar);
+let sacola = pega("nc2_sac", []).filter(i => { const p = achar(i.id); return p && tem(p, i.n) && i.q > 0; });
+const cliente = {nome:"", entrega:"Entrega", local:""};
+
+function avisar(t){ const a = $("#aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("on"), 2600); }
+function link(q){ const u = new URL(location.href); u.search = q; u.hash = ""; return u.href; }
+const linkTenis = p => new URL(`p/${cod(p).toLowerCase()}/`, location.href.split(/[?#]/)[0]).href;
+const noAr = () => location.protocol.startsWith("http") && !/^(localhost|127\.)/.test(location.hostname);
+async function copiar(t, ok){ try { await navigator.clipboard.writeText(t); avisar(ok); } catch { prompt("Copie o texto abaixo:", t); } }
+const zap = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
+
+/* Pix copia e cola no padrão do Banco Central, já com o valor do pedido */
+function pix(valor, ref){
+  const {chave, nome, cidade} = LOJA.pix; if (!chave || !nome) return "";
+  const c = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  const a = (t, n) => t.normalize("NFD").replace(/[^\x20-\x7e]/g, "").toUpperCase().slice(0, n).trim();
+  const s = c("00", "01") + c("26", c("00", "br.gov.bcb.pix") + c("01", chave.trim())) + c("52", "0000") + c("53", "986") + c("54", valor.toFixed(2)) + c("58", "BR") + c("59", a(nome, 25)) + c("60", a(cidade, 15)) + c("62", c("05", ref.replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***")) + "6304";
+  let r = 0xffff; for (const x of s) { r ^= x.charCodeAt(0) << 8; for (let i = 0; i < 8; i++) r = r & 0x8000 ? (r << 1 ^ 0x1021) & 0xffff : r << 1 & 0xffff; }
+  return s + r.toString(16).toUpperCase().padStart(4, "0");
+}
+const textoPix = (v, ref) => { const p = pix(v, ref); return p ? `\n\nPix copia e cola (${brl(v)}):\n${p}` : ""; };
+
+/* abertura */
+(() => {
+  const p = ["Pisa firme","Meu número","Corre","Rua","Ritmo","Asfalto","Solto","Conforto","Passo"], c = ["#ffe600","#ff23e6","#16c8ff","#ff9d1c","#2ee04a","#8fb4ff","#ff3b3b","#b06bff"];
+  const qt = innerWidth < 820 ? 16 : 34; let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r(); r();
+  $("#chuva").innerHTML = Array.from({length:qt}, (_, i) => { const z = r() ** 2, t = 16 + z * 46, d = 46 - z * 26;
+    return `<span style="left:${((i + r() * .8) / qt * 100).toFixed(1)}%;font-size:${t.toFixed(0)}px;color:${c[i * 3 % c.length]};opacity:${(.28 + z * .6).toFixed(2)};--de:${760}px;--pa:${(r() * 420).toFixed(0)}px;animation-duration:${d.toFixed(0)}s;animation-delay:-${(r() * d).toFixed(1)}s">${p[i * 2 % p.length]}</span>`; }).join("");
+})();
+$("#heroi").innerHTML = `<img src="${foto(PRODUTOS[0].fotos[0], 1000, 1150)}" alt="">`;
+$("#heroi").onclick = () => abrir(PRODUTOS[0]);
+
+/* número */
+$("#trilho").innerHTML = Array.from({length:32}, (_, i) => `<button data-n="${i+18}" aria-label="Número ${i+18}">${i+18}</button>`).join("");
+function escolher(n, rolar){
+  numero = n; tipo = ""; soGuard = false; grava("nc2_num", n);
+  try { history.replaceState(null, "", link(n ? "?n=" + n : "")); } catch {}
+  lista(); if (rolar) $("#catalogo").scrollIntoView();
+}
+function centraliza(){ const b = $(`#trilho [data-n="${numero ?? 38}"]`), t = $("#trilho"); t.scrollLeft = b.offsetLeft - t.offsetLeft - t.clientWidth / 2 + 25; }
+$("#trilho").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { const n = Number(b.dataset.n); escolher(n === numero ? null : n, n !== numero); } };
+
+/* mosaico */
+let atuais = [];
+const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" data-ver aria-label="Ver ${p.nome}"><img src="${foto(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}" style="aspect-ratio:1/${p.alt}" loading="lazy"></button>
+  <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
+  <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><b class="num">${brl(p.v)}</b><button class="quero" data-ver>Quero este</button></div></div></article>`;
+let colunas = 0;
+const quantas = () => innerWidth < 700 ? 2 : innerWidth < 1050 ? 3 : innerWidth < 1400 ? 4 : 5;
+function monta(){
+  colunas = quantas(); const c = Array.from({length:colunas}, () => ({h:0, x:[]}));
+  atuais.forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += p.alt + .38; });
+  $("#mosaico").innerHTML = atuais.length ? c.map(k => `<div class="col">${k.x.map(pin).join("")}</div>`).join("")
+    : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum tênis com esses filtros"}</h3><p>${soGuard ? "Toque no coração das fotos que você gostar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
+}
+function lista(){
+  document.querySelectorAll("#trilho button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === numero));
+  const base = PRODUTOS.filter(p => soGuard ? guard.includes(p.id) : !numero || tem(p, numero));
+  const tipos = [...new Set(base.map(p => p.tipo))]; if (!tipos.includes(tipo)) tipo = "";
+  $("#tipos").innerHTML = ["", ...tipos].map(t => `<button data-t="${t}" aria-pressed="${t === tipo}">${t || "Todos"}</button>`).join("");
+  const q = limpa($("#busca").value.trim()), o = $("#ordem").value;
+  atuais = base.filter(p => (!tipo || p.tipo === tipo) && (!q || limpa(`${p.nome} ${cod(p)} ${p.tipo}`).includes(q)));
+  if (o) atuais = [...atuais].sort((a, b) => o === "menor" ? a.v - b.v : b.v - a.v);
+  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : "Todos os tênis";
+  $("#conta").textContent = `${atuais.length} ${atuais.length === 1 ? "modelo" : "modelos"}`;
+  $("#copiaLink").textContent = `Copiar link do ${numero}`; $("#copiaLink").style.display = numero && !soGuard ? "" : "none";
+  monta(); contas();
+}
+function contas(){ $("#qGuard").textContent = guard.length || ""; $("#qSac").textContent = sacola.reduce((s, i) => s + i.q, 0) || ""; }
+function alterna(id){ guard = guard.includes(id) ? guard.filter(x => x !== id) : [...guard, id]; grava("nc2_guard", guard); contas();
+  document.querySelectorAll(`.pin[data-id="${id}"] [data-g]`).forEach(b => b.setAttribute("aria-pressed", guard.includes(id))); }
+$("#mosaico").onclick = e => {
+  if (e.target.id === "limpar") { $("#busca").value = ""; return escolher(null); }
+  const c = e.target.closest(".pin"); if (!c) return; const id = Number(c.dataset.id);
+  if (e.target.closest("[data-g]")) { alterna(id); if (soGuard) lista(); } else if (e.target.closest("[data-ver]")) abrir(achar(id));
+};
+$("#tipos").onclick = e => { const b = e.target.closest("[data-t]"); if (b) { tipo = b.dataset.t; lista(); } };
+$("#busca").oninput = lista; $("#ordem").onchange = lista;
+$("#verGuard").onclick = () => { soGuard = !soGuard; $("#busca").value = ""; tipo = ""; lista(); $("#catalogo").scrollIntoView(); };
+$("#copiaLink").onclick = () => copiar(link("?n=" + numero), `Link do ${numero} copiado`);
+addEventListener("resize", () => { if (quantas() !== colunas) monta(); });
+
+/* ficha do tênis: o pedido sai daqui, sem print */
+let at = null;
+function abrir(p){ at = {p, f:0, n: numero && tem(p, numero) ? numero : null}; ficha(); if (!$("#prod").open) $("#prod").showModal(); $("#prod").scrollTop = 0; }
+function ficha(foco){
+  const {p, f, n} = at, parec = PRODUTOS.filter(x => x !== p && (!n || tem(x, n))).sort((a, b) => (b.tipo === p.tipo) - (a.tipo === p.tipo) || Math.abs(a.v - p.v) - Math.abs(b.v - p.v)).slice(0, 4);
+  $("#prod").innerHTML = `<div class="ficha"><div class="gal"><img class="g" src="${foto(p.fotos[f], 1000, 1050)}" alt="Tênis ${p.nome}">
+    ${p.fotos.length > 1 ? `<div class="minis">${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${foto(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
+    <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+    <div class="valor num">${brl(p.v)}</div><div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
+    <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>
+    <div class="acoes">${n ? `<a class="bt v" data-k="zap" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>` : `<button class="bt v" disabled>Escolha o número para pedir</button>`}
+    <div class="duo"><button class="bt o" data-k="add" ${n ? "" : "disabled"}>Pôr na sacola</button><button class="bt o" data-k="link">Copiar link</button></div></div></div></div>
+    <div class="mais"><h3>Mais como este</h3><div>${parec.map(x => `<button data-k="p${x.id}"><img src="${foto(x.fotos[0], 300, 300)}" alt="">${x.nome}<br><span class="num">${brl(x.v)}</span></button>`).join("")}</div></div>`;
+  if (foco) $(`#prod [data-k="${foco}"]`)?.focus({preventScroll:true});
+}
+$("#prod").onclick = e => {
+  const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k, {p, n} = at;
+  if (k === "zap") return void (b.href = zap(`Oi! Quero este tênis:\n\n*${p.nome}* (${cod(p)})\nNúmero: ${n}\nPreço: ${brl(p.v)}${noAr() ? "\nFoto: " + linkTenis(p) : ""}${textoPix(p.v, cod(p) + "N" + n)}`));
+  if (k === "link") return copiar(linkTenis(p), "Link do tênis copiado");
+  if (k === "add") { const ja = sacola.find(i => i.id === p.id && i.n === n); ja ? ja.q = Math.min(99, ja.q + 1) : sacola.push({id:p.id, n, q:1}); grava("nc2_sac", sacola); contas(); $("#prod").close(); return avisar(`${p.nome} ${n} está na sacola`); }
+  if (k[0] === "p") return abrir(achar(Number(k.slice(1))));
+  if (k[0] === "f") at.f = Number(k.slice(1)); else at.n = Number(k.slice(1));
+  const t = $("#prod").scrollTop; ficha(k); $("#prod").scrollTop = t;
+};
+
+/* sacola */
+const pares = () => sacola.reduce((s, i) => s + i.q, 0), total = () => sacola.reduce((s, i) => s + Math.round(achar(i.id).v * 100) * i.q, 0) / 100;
+function verSacola(foco){
+  const t = $(".rola")?.scrollTop || 0, cab = `<div class="l1"><h2>Sacola</h2><button class="x" data-fecha aria-label="Fechar">×</button></div>`;
+  if (!sacola.length) { $("#sacola").innerHTML = cab + `<div class="rola"><div class="vazio" style="margin-top:22px"><h3>Sua sacola está vazia</h3><p>Use a sacola para pedir vários pares de uma vez.</p><button class="bt b" data-fecha>Ver os tênis</button></div></div>`; return; }
+  $("#sacola").innerHTML = cab + `<div class="rola">${sacola.map((i, x) => { const p = achar(i.id); return `<div class="li"><img src="${foto(p.fotos[0], 160, 160)}" alt=""><div><b>${p.nome}</b><small>${cod(p)}, número ${i.n}</small><div class="qtd num"><button data-s="${x}-" aria-label="${i.q === 1 ? "Remover" : "Menos um"} ${p.nome}">−</button><span>${i.q}</span><button data-s="${x}+" aria-label="Mais um ${p.nome}">+</button></div></div><b class="num">${brl(p.v * i.q)}</b></div>`; }).join("")}
+    <label class="campo">Seu nome<input id="cNome" autocomplete="name"></label>
+    <label class="campo">Como quer receber<select id="cEnt"><option>Entrega</option><option>Retirada</option></select></label>
+    <label class="campo" id="cLL">Bairro e cidade<input id="cLocal"></label></div>
+    <div class="pe"><div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div><div class="erro" id="erro" role="alert"></div><a class="bt v" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>`;
+  $("#cNome").value = cliente.nome; $("#cEnt").value = cliente.entrega; $("#cLocal").value = cliente.local;
+  const m = () => $("#cLL").style.display = cliente.entrega === "Entrega" ? "" : "none"; m();
+  $("#cNome").oninput = e => cliente.nome = e.target.value; $("#cLocal").oninput = e => cliente.local = e.target.value; $("#cEnt").onchange = e => { cliente.entrega = e.target.value; m(); };
+  $(".rola").scrollTop = t; if (foco) $(`#sacola [data-s="${foco}"]`)?.focus();
+}
+$("#sacola").onclick = e => {
+  const b = e.target.closest("[data-s]");
+  if (b) { const s = b.dataset.s, x = parseInt(s), i = sacola[x]; i.q = Math.min(99, i.q + (s.endsWith("+") ? 1 : -1)); if (!i.q) sacola.splice(x, 1); grava("nc2_sac", sacola); contas(); return verSacola(s); }
+  if (e.target.id !== "enviar") return;
+  const ent = cliente.entrega === "Entrega", er = !cliente.nome.trim() ? ["#cNome", "Escreva seu nome para pedir."] : ent && !cliente.local.trim() ? ["#cLocal", "Escreva o bairro e a cidade da entrega."] : null;
+  $("#erro").textContent = er ? er[1] : ""; if (er) { e.preventDefault(); return $(er[0]).focus(); }
+  e.target.href = zap(["Oi! Quero pedir:", "", ...sacola.map(i => { const p = achar(i.id); return `• ${i.q}x *${p.nome}* (${cod(p)}), nº ${i.n}: ${brl(p.v * i.q)}`; }), "", `*Total: ${brl(total())}*${ent ? " + frete" : ""}`, `Nome: ${cliente.nome.trim()}`, ent ? `Entrega: ${cliente.local.trim()}` : "Vou retirar"].join("\n") + textoPix(total(), "SACOLA"));
+};
+$("#abreSac").onclick = () => { verSacola(); $("#sacola").showModal(); };
+
+/* medida do pé */
+let medido = null;
+$("#abreMed").onclick = () => $("#med").showModal();
+$("#cmIn").oninput = e => { const n = numDe(parseFloat(e.target.value.replace(",", "."))); medido = valido(n) ? n : null;
+  $("#medR").textContent = !e.target.value ? "" : medido ? `Seu número deve ser o ${n}.` : "Confira a medida: use valores entre 12 e 32,5 cm."; $("#usaMed").disabled = !medido; };
+$("#usaMed").onclick = () => { $("#med").close(); escolher(medido, true); centraliza(); };
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fecha]")) d.close(); }));
+
+if (window.PRODUTOS_LOJA) $("#demo").remove();
+lista(); centraliza();
+const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);
+</script>
+</body>
+</html>
