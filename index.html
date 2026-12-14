@@ -279,7 +279,12 @@ function avisar(t){ const a = $("#aviso"); a.textContent = t; a.classList.add("o
 function link(q){ const u = new URL(location.href); u.search = q; u.hash = ""; return u.href; }
 const linkTenis = p => new URL(`p/${cod(p).toLowerCase()}/`, location.href.split(/[?#]/)[0]).href;
 const noAr = () => location.protocol.startsWith("http") && !/^(localhost|127\.)/.test(location.hostname);
-async function copiar(t, ok){ try { await navigator.clipboard.writeText(t); avisar(ok); } catch { prompt("Copie o texto abaixo:", t); } }
+async function copiar(t, ok){ try { await navigator.clipboard.writeText(t); avisar(ok); } catch {
+  /* dentro do Google Sites o modo novo é bloqueado: copia pelo modo antigo */
+  const x = document.createElement("textarea"), f = document.activeElement; x.value = t; x.readOnly = true; x.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(x); x.focus({preventScroll:true}); x.setSelectionRange(0, t.length);
+  let ok2 = false; try { ok2 = document.execCommand("copy"); } catch {} x.remove(); f?.focus?.({preventScroll:true});
+  ok2 ? avisar(ok) : prompt("Copie o texto abaixo:", t); } }
 const zap = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(window.notaGrupo ? notaGrupo(t) : t)}`;
 
 /* Pix copia e cola no padrão do Banco Central, já com o valor do pedido */
