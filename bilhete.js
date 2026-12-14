@@ -1,10 +1,10 @@
 /* ===== BILHETE =====
    Desenha o pedido ou o convite do grupo em uma imagem. Tudo acontece no aparelho do cliente: nada é enviado para fora. */
 window.Bilhete = (() => {
-  const W = 1080, H = 1500, F = "Archivo, Arial, sans-serif", M = 64;
+  const W = 1080, H = 1500, F = `${LOJA.fonte}, Arial, sans-serif`, M = 64;
   const carrega = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
   async function desenha({selo, titulo, foto, linhas, total, pe, codigo, nota}){
-    const img = foto && await carrega(foto); try { await document.fonts.load(`900 60px Archivo`); } catch {}
+    const img = foto && await carrega(foto); try { await document.fonts.load(`900 60px ${LOJA.fonte}`); } catch {}
     const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
     const esc = (t, px, y, o = {}) => { let s = o.s || 40; const w = o.w || 600, m = o.m || W - 2 * M - 120; do { x.font = `${w} ${s}px ${F}`; s -= 2; } while (x.measureText(t).width > m && s > 20); x.fillStyle = o.c || "#000"; x.textAlign = o.a || "left"; x.fillText(t, px, y); };
     const E = M + 60, D = W - M - 60, corte = H - 380;
