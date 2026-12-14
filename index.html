@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--preto:#0b0b0c;--carvao:#19191c;--fio:#34343a;--branco:#fff;--cinza:#b4b4bd;--verm:#e5000f;--verm-esc:#b8000c;color-scheme:dark}
+:root{--preto:#0b0b0c;--carvao:#19191c;--fio:#34343a;--branco:#fff;--cinza:#b4b4bd;--verm:#e5000f;--verm-esc:#b7000c;--sobre:#ffffff;--vivo:#ea333f;--logo:40px;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:Archivo,system-ui,sans-serif;background:var(--preto);color:var(--branco);line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -39,7 +39,8 @@ h1,h2,h3{line-height:1;text-wrap:balance}
 .topo{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:20;background:var(--preto)}
 .topo .wrap{display:flex;align-items:center;gap:10px;height:66px}
 .marca{font-weight:900;font-stretch:125%;font-size:19px;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
-.marca i{font-style:normal;color:#ff3b3b}
+.marca i{font-style:normal;color:var(--vivo)}.marca img{height:var(--logo);width:auto;max-width:min(300px,42vw);object-fit:contain;object-position:left}
+.topo.claro{background:#fff;color:#000}.topo.claro .marca{color:#000}.topo.claro .marca i{color:#e5000f}.topo.claro button:hover{background:#eee}.topo.claro .sac{background:#000;color:#fff}.topo.claro .sac:hover{background:#333}.topo.claro :focus-visible{outline-color:#000}
 .topo button{min-height:44px;padding:0 16px;border-radius:8px;font-weight:680;white-space:nowrap}
 .topo button:hover{background:var(--carvao)}
 .topo .sac{background:#fff;color:#000}.topo .sac:hover{background:#ddd}
@@ -65,13 +66,13 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 .heroi.rec img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;filter:none;transform:none}.heroi.rec:hover img{transform:scale(1.03)}
 .heroi.rec span{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#e2e2e8;font-size:16px}.heroi.rec span b{font-weight:700}
 .bt{min-height:50px;padding:0 24px;border-radius:8px;font-weight:760;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.bt.v{background:var(--verm);color:#fff}.bt.v:hover{background:var(--verm-esc)}
+.bt.v{background:var(--verm);color:var(--sobre)}.bt.v:hover{background:var(--verm-esc)}
 .bt.b{background:#fff;color:#000}.bt.b:hover{background:#ddd}
 .bt.o{border:1.5px solid #74747e}.bt.o:hover{border-color:#fff}
 .bt:disabled{background:var(--fio);color:var(--cinza);cursor:not-allowed}
 
 /* faixa vermelha dos números */
-.regua{background:var(--verm)}
+.regua{background:var(--verm);color:var(--sobre)}
 .regua .wrap{padding:18px 0;display:flex;gap:18px;align-items:center}
 .regua h2{font-size:17px;font-weight:800;flex:none}
 .trilho{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:4px;flex:1;scroll-snap-type:x proximity}
@@ -89,7 +90,7 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 .tipos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;max-width:100%}
 .tipos button{min-height:46px;padding:0 17px;border-radius:8px;background:var(--carvao);font-weight:650;white-space:nowrap}
 .tipos button:hover{background:var(--fio)}
-.tipos button.cole{background:var(--verm);color:#fff}
+.tipos button.cole{background:var(--verm);color:var(--sobre)}
 .tipos button[aria-pressed=true]{background:#fff;color:#000}
 .filtros input,.filtros select,.campo input,.campo select{height:46px;border:1.5px solid #74747e;border-radius:8px;background:var(--carvao);padding:0 14px;font-size:16px}
 .filtros input{flex:1 1 200px;min-width:0;align-self:center}.filtros select{align-self:center}
@@ -102,13 +103,13 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 @media(hover:hover){.pin:hover .foto img{transform:scale(1.04)}}
 .guarda{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
 .guarda svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2}
-.guarda[aria-pressed=true]{background:var(--verm);color:#fff}.guarda[aria-pressed=true] svg{fill:currentColor}
+.guarda[aria-pressed=true]{background:var(--verm);color:var(--sobre)}.guarda[aria-pressed=true] svg{fill:currentColor}
 .pin .txt{padding:11px 2px 0}
 .pin h3{font-size:17px;font-weight:720}
 .pin small{color:var(--cinza);font-size:14px}
 .pin .linha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .pin .linha b{font-size:19px;font-weight:820}
-.quero{min-height:44px;padding:0 15px;border-radius:8px;background:var(--verm);font-weight:740;white-space:nowrap;font-size:15px}
+.quero{min-height:44px;padding:0 15px;border-radius:8px;background:var(--verm);color:var(--sobre);font-weight:740;white-space:nowrap;font-size:15px}
 .quero:hover{background:var(--verm-esc)}
 .vazio{width:100%;padding:64px 20px;text-align:center;background:var(--carvao);border-radius:16px}
 .vazio p{color:var(--cinza);margin:10px 0 20px}
@@ -228,9 +229,9 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
 <section class="abre">
   <div class="chuva" id="chuva" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="poste" aria-hidden="true"><b>Pisa</b><i></i></div>
+    <div class="poste" aria-hidden="true"><b>PISA</b><i></i></div>
     <button class="heroi" id="heroi" aria-label="Ver tênis em destaque"></button>
-    <div class="chama"><h1>Calçou, esqueceu.</h1><p>De tão leve, você nem lembra que está de tênis. <span>Macio no passo, fresco no pé. </span>Do 26 ao 48.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
+    <div class="chama"><h1>Calçou, esqueceu.</h1><p>De tão leve, você nem lembra que está de tênis. <span>Macio no passo, fresco no pé.</span> Do 26 ao 48.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
   </div>
 </section>
 <section class="regua" aria-label="Escolha seu número"><div class="wrap">
@@ -245,7 +246,7 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
 </div></section>
 </main>
 <footer><div class="wrap"><div class="fale"><a class="bt v" id="falar" href="https://wa.me/5562982196505" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a><button class="bt o" id="chavePix">Copiar chave Pix da loja</button></div>Número Certo. <span id="demo">Demonstração: nome, produtos e preços são exemplos. Fotos: Unsplash.</span></div></footer>
-<a id="zapFlu" href="https://wa.me/5562982196505?text=Oi!%20Vim%20pela%20loja%20N%C3%BAmero%20Certo." target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp" title="Falar com a loja no WhatsApp"><svg viewBox="0 0 24 24" width="32" height="32" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a id="zapFlu" href="https://wa.me/5562982196505" target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp" title="Falar com a loja no WhatsApp"><svg viewBox="0 0 24 24" width="32" height="32" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <dialog id="prod" aria-label="Detalhes do tênis"></dialog>
 <dialog id="med" aria-labelledby="mT"><div class="l1"><h2 id="mT">Meça seu pé</h2><button class="x" data-fecha aria-label="Fechar">×</button></div>
   <p style="margin-top:12px">Pise numa folha com o calcanhar na parede, marque a ponta do dedo maior e meça em centímetros.</p>
@@ -260,31 +261,16 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
 <script>document.write('<script src="produtos.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
-const LOJA = {
-  entrega: "Entrega em Goiânia em até 24 horas",   // vazio = não mostra prazo
-  entregaRegra: "O prazo conta a partir do pagamento. Outras cidades, a combinar.",
-  destaque: "NC-18",   // código do tênis da abertura
-  capa: "capa.webp",   // foto recortada, sem fundo, do mesmo tênis, para ficar sobre o preto. Vazio = usa a 1ª foto dele
-  desconto: {apartir: 2, porPar: 0},   // R$ a menos em cada par, levando 2 ou mais. porPar 0 = desligado
-  taxa: 0,   // R$ da entrega em Goiânia. 0 = a loja informa o frete
-  fecha: "",   // dia que fecha o pedido da semana, ex.: "quarta-feira". Vazio = sem pedido semanal
-  chega: "",   // prazo depois do fechamento, ex.: "até 5 dias úteis"
-  gratis: 3,   // entrega grátis em Goiânia a partir de quantos pares. 0 = desligado
-  whatsapp: "5562982196505",   // ex.: "5562999999999". Vazio = o WhatsApp pergunta para quem enviar
-  pix: { chave: "31451128000103", nome: "NUMERO CERTO", cidade: "GOIANIA" }  // celular com +55, CPF/CNPJ só números. Vazio = pedido vai sem Pix
-};
+const LOJA = {"nome": "Número Certo", "cidade": "Goiânia", "uf": "GO", "entrega": "", "entregaRegra": "", "destaque": "NC-18", "capa": "capa.webp", "desconto": {"apartir": 2, "porPar": 0}, "taxa": 0, "fecha": "", "chega": "", "gratis": 0, "whatsapp": "5562982196505", "pix": {"chave": "31451128000103", "nome": "Número Certo", "cidade": "Goiânia", "mostra": "CNPJ 31.451.128/0001-03"}, "cor": "#e5000f", "corPapel": "#e5000f", "fotoGrupo": "bilhete-grupo.webp", "palavras": ["Pisa firme", "Meu número", "Corre", "Rua", "Ritmo", "Asfalto", "Solto", "Conforto", "Passo"], "vendedora": true, "zapFlutuante": true, "grupo": {"desligado": false, "pares": 12, "dias": 5, "rapido": 3, "premioRapido": "2 pares", "premio": "1 par"}};   // vem de marca.json: mude na tela Editar site do painel
 /* fotos: endereço completo, "fotos/arquivo.jpg" ou código do Unsplash · alt: altura da foto no mosaico (1 = quadrada)
    num: [do, até] · falta: números esgotados */
-/* produtos.js vem das pastas do Drive (Atualizar modelos.bat); sem fotos lá, aparecem estes exemplos */
+/* sem tênis cadastrado, aparecem estes exemplos */
 const PRODUTOS = window.PRODUTOS_LOJA || [
- {id:1,nome:"Neve",tipo:"Casual",v:189.9,num:[34,44],falta:[36],alt:1.35,fotos:["1608379743498-ac08f6d022ba","1608384177866-0bca0d225435"]},
  {id:2,nome:"Brasa",tipo:"Corrida",v:219.9,num:[34,45],falta:[41],alt:1.15,fotos:["1631087606988-a6be38fccaf6","1631542156377-473540702434"],video:"demo/v-brasa.mp4"},
  {id:3,nome:"Areia",tipo:"Casual",v:199.9,num:[34,43],falta:[],alt:.95,fotos:["1603808033192-082d6919d3e1","1603808033587-935942847de4","1603808033176-9d134e6f2c74"],video:"demo/v-areia.mp4"},
  {id:4,nome:"Impulso",tipo:"Corrida",v:249.9,num:[37,48],falta:[39],alt:1.4,fotos:["1726133812290-1fcc8a0658a4"]},
  {id:5,nome:"Breu",tipo:"Casual",v:179.9,num:[35,46],falta:[],alt:1.45,fotos:["1632497775897-815042a13216"]},
  {id:6,nome:"Quintal",tipo:"Infantil",v:109.9,num:[18,27],falta:[22],alt:1.05,fotos:["1678192568478-9488ee55def6","1678192569393-c7aff066e5bd"]},
- {id:7,nome:"Arena",tipo:"Casual",v:229.9,num:[34,45],falta:[44],alt:1.3,fotos:["1620989928625-08536e746255"]},
- {id:8,nome:"Caixa Verde",tipo:"Casual",v:209.9,num:[34,44],falta:[],alt:1.2,fotos:["1727061180303-d91cdeca6f9c"]},
  {id:9,nome:"Estrela",tipo:"Infantil",v:99.9,num:[18,30],falta:[25],alt:1.2,fotos:["1790437794529-a844673b579a"]},
  {id:10,nome:"Cimento",tipo:"Casual",v:239.9,num:[36,49],falta:[],alt:1.4,fotos:["1621665421571-2d325f9c7c6a"]},
  {id:11,nome:"Menta",tipo:"Casual",v:169.9,num:[34,42],falta:[38],alt:.85,fotos:["1586556694812-fdae68467216"]},
@@ -305,18 +291,18 @@ const pega = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const achar = id => PRODUTOS.find(p => p.id === id);
 const tem = (p, n) => n >= p.num[0] && n <= p.num[1] && !p.falta.includes(n);
 const valido = n => Number.isInteger(n) && n >= 18 && n <= 49;
-/* tênis que sai da fábrica não tem o prazo de Goiânia */
+/* tênis que sai da fábrica não tem o prazo da cidade */
 const DIAS = ["domingo", "segunda-feira", "terca-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sabado"];
 const fechaDia = DIAS.findIndex(d => LOJA.fecha && d.startsWith(limpa(LOJA.fecha).trim().split("-")[0]));
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const porExtenso = d => `${d.getDate()} de ${MESES[d.getMonth()]}`;   // no WhatsApp, "19/12" vira um link verde
 function fechamento(longo){ const d = new Date(); d.setDate(d.getDate() + (fechaDia - d.getDay() + 7) % 7); if (longo) return `${LOJA.fecha}, ${porExtenso(d)}`; return `${LOJA.fecha}, ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`; }
 const FABRICA = fechaDia < 0 ? {entrega: "Sai direto da fábrica", entregaRegra: "A loja confirma o prazo e o frete no WhatsApp, antes de você pagar."}
-  : {entrega: LOJA.taxa > 0 ? `Entrega em Goiânia por ${brl(LOJA.taxa).replace(",00", "")}` : "Entrega em Goiânia", get entregaRegra(){ return `Peça até ${fechamento()}. A loja confirma no WhatsApp, você paga e a previsão é receber em ${LOJA.chega || "alguns dias"} depois do fechamento. Retirada sem custo. Outra cidade ou pressa, a loja informa o frete.`; }};
-const DOGRUPO = {entrega: "Entrega grátis em Goiânia, em um endereço só", entregaRegra: "Todos os pares vão para quem criou o grupo. Outra cidade, a loja informa o frete."};
+  : {entrega: LOJA.taxa > 0 ? `Entrega em ${LOJA.cidade} por ${brl(LOJA.taxa).replace(",00", "")}` : `Entrega em ${LOJA.cidade}`, get entregaRegra(){ return `Peça até ${fechamento()}. A loja confirma no WhatsApp, você paga e a previsão é receber em ${LOJA.chega || "alguns dias"} depois do fechamento. Retirada sem custo. Outra cidade ou pressa, a loja informa o frete.`; }};
+const DOGRUPO = {entrega: `Entrega grátis em ${LOJA.cidade}, em um endereço só`, entregaRegra: "Todos os pares vão para quem criou o grupo. Outra cidade, a loja informa o frete."};
 const PRONTA = {entrega: LOJA.entrega, entregaRegra: LOJA.entregaRegra};
 if (PRODUTOS.every(p => p.fab)) Object.assign(LOJA, FABRICA);
-else if (PRODUTOS.some(p => p.fab)) Object.assign(LOJA, {entrega: "O prazo aparece na página de cada tênis", entregaRegra: "Uns saem de Goiânia e outros direto da fábrica."});
+else if (PRODUTOS.some(p => p.fab)) Object.assign(LOJA, {entrega: "O prazo aparece na página de cada tênis", entregaRegra: `Uns saem de ${LOJA.cidade} e outros direto da fábrica.`});
 const prazo = ps => window.emGrupo?.() ? DOGRUPO : ps.some(p => p.fab) ? FABRICA : PRONTA;
 /* medida do próprio modelo, quando a fábrica mandou a tabela */
 const cmBr = c => String(c).replace(".", ",") + " cm", lerCm = v => parseFloat(String(v).replace(",", "."));
@@ -363,15 +349,15 @@ const copiaPix = (v, ref) => copiar(pix(v, ref), "Pix copiado. Cole no app do se
 
 /* abertura */
 (() => {
-  const p = ["Pisa firme","Meu número","Corre","Rua","Ritmo","Asfalto","Solto","Conforto","Passo"], c = ["#ffe600","#ff23e6","#16c8ff","#ff9d1c","#2ee04a","#8fb4ff","#ff3b3b","#b06bff"];
+  const p = LOJA.palavras, c = ["#ffe600","#ff23e6","#16c8ff","#ff9d1c","#2ee04a","#8fb4ff","#ff3b3b","#b06bff"];
   const qt = innerWidth < 820 ? 16 : 34; let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r(); r();
   $("#chuva").innerHTML = Array.from({length:qt}, (_, i) => { const z = r() ** 2, t = 16 + z * 46, d = 46 - z * 26;
     return `<span style="left:${((i + r() * .8) / qt * 100).toFixed(1)}%;font-size:${t.toFixed(0)}px;color:${c[i * 3 % c.length]};opacity:${(.28 + z * .6).toFixed(2)};--de:${760}px;--pa:${(r() * 420).toFixed(0)}px;animation-duration:${d.toFixed(0)}s;animation-delay:-${(r() * d).toFixed(1)}s">${p[i * 2 % p.length]}</span>`; }).join("");
 })();
-const destaque = PRODUTOS.find(p => cod(p) === LOJA.destaque) || PRODUTOS[0];
-$("#heroi").innerHTML = LOJA.capa && cod(destaque) === LOJA.destaque ? `<img src="${LOJA.capa}" alt=""><span><b>${destaque.nome}</b></span>` : `<img src="${foto(destaque.fotos[0], 1000, 1150)}" alt="">`;
-$("#heroi").classList.toggle("rec", !!LOJA.capa && cod(destaque) === LOJA.destaque);
-$("#heroi").onclick = () => abrir(destaque);
+const destaque = PRODUTOS.find(p => cod(p) === LOJA.destaque) || PRODUTOS[0], ehDela = cod(destaque) === LOJA.destaque;
+$("#heroi").innerHTML = LOJA.capa ? `<img src="${LOJA.capa}" alt="">${ehDela ? `<span><b>${destaque.nome}</b></span>` : ""}` : `<img src="${foto(destaque.fotos[0], 1000, 1150)}" alt="">`;
+$("#heroi").classList.toggle("rec", !!LOJA.capa);
+$("#heroi").onclick = () => LOJA.capa && !ehDela ? $("#catalogo").scrollIntoView() : abrir(destaque);
 
 /* número */
 $("#trilho").innerHTML = Array.from({length:32}, (_, i) => `<button data-n="${i+18}" aria-label="Número ${i+18}">${i+18}</button>`).join("");
@@ -465,7 +451,7 @@ function ficha(foco){
   $("#prod").innerHTML = `<div class="ficha"><div class="gal"><img class="g" src="${foto(p.fotos[f], 1000, 1050)}" alt="Tênis ${p.nome}">
     ${p.fotos.length > 1 || p.video ? `<div class="minis">${p.video ? `<button class="mv" data-k="video" aria-label="Ver vídeo">${PLAY}</button>` : ""}${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${mini(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
     <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.col ? p.col + ", " : ""}${p.col ? p.tipo.toLowerCase() : p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
-    <div class="valor num">${brl(p.v)}</div>${window.fichaGrupo?.(p) || ""}${p.desc ? `<p class="pz" style="color:#e2e2e8">${p.desc}</p>` : ""}${LOJA.entrega ? `<p class="pz"><b>${prazo([p]).entrega}.</b> ${prazo([p]).entregaRegra}${LOJA.gratis && !window.emGrupo?.() ? ` <b>Entrega grátis em Goiânia a partir de ${LOJA.gratis} pares.</b>` : ""}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
+    <div class="valor num">${brl(p.v)}</div>${window.fichaGrupo?.(p) || ""}${p.desc ? `<p class="pz" style="color:#e2e2e8">${p.desc}</p>` : ""}${LOJA.entrega ? `<p class="pz"><b>${prazo([p]).entrega}.</b> ${prazo([p]).entregaRegra}${LOJA.gratis && !window.emGrupo?.() ? ` <b>Entrega grátis em ${LOJA.cidade} a partir de ${LOJA.gratis} pares.</b>` : ""}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
     <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>${medidasDe(p, n)}
     <div class="acoes">${n ? `<button class="bt v" data-k="zap">Pedir no WhatsApp</button>` : `<button class="bt v" disabled>Escolha o número para pedir</button>`}
     <div class="duo"><button class="bt o" data-k="add" ${n ? "" : "disabled"}>Pôr na sacola</button><button class="bt o" data-k="link">Copiar link</button></div></div>${n && temPix() ? `<div class="acoes solta">${botaoPix(p.v, semTaxa())}</div>` : ""}</div></div>
@@ -490,13 +476,13 @@ const desconto = () => LOJA.desconto?.porPar > 0 && LOJA.desconto.apartir > 0 &&
 const total = () => Math.round((cheio() - desconto()) * 100) / 100;
 const daSac = () => prazo(sacola.map(i => achar(i.id)));
 const gratis = () => LOJA.gratis > 0 && pares() >= LOJA.gratis;
-const semTaxa = () => LOJA.taxa > 0 ? ` Esse valor não inclui a entrega em Goiânia (${brl(LOJA.taxa)}).` : " O frete é combinado à parte.";
+const semTaxa = () => LOJA.taxa > 0 ? ` Esse valor não inclui a entrega em ${LOJA.cidade} (${brl(LOJA.taxa)}).` : " O frete é combinado à parte.";
 function verSacola(foco){
   const t = $("#sacola .rola")?.scrollTop || 0, cab = `<div class="l1"><h2>Sacola</h2><button class="x" data-fecha aria-label="Fechar">×</button></div>`;
   if (!sacola.length) { $("#sacola").innerHTML = cab + `<div class="rola"><div class="vazio" style="margin-top:22px"><h3>Sua sacola está vazia</h3><p>Use a sacola para pedir vários pares de uma vez.</p><button class="bt b" data-fecha>Ver os tênis</button></div></div>`; return; }
   $("#sacola").innerHTML = cab + `<div class="rola">${sacola.map((i, x) => { const p = achar(i.id); return `<div class="li"><img src="${mini(p.fotos[0], 160, 160)}" alt=""><div><b>${p.nome}</b><small>${cod(p)}, número ${i.n}</small><div class="qtd num"><button data-s="${x}-" aria-label="${i.q === 1 ? "Remover" : "Menos um"} ${p.nome}">−</button><span>${i.q}</span><button data-s="${x}+" aria-label="Mais um ${p.nome}">+</button></div></div><b class="num">${brl(p.v * i.q)}</b></div>`; }).join("")}
     ${LOJA.entrega ? `<p class="pz"><b>${daSac().entrega}.</b> ${daSac().entregaRegra}</p>` : ""}</div>
-    <div class="pe">${desconto() ? `<div class="tot dsc"><span>Desconto por levar ${pares()} pares</span><span class="num">−${brl(desconto())}</span></div>` : ""}<div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div>${LOJA.gratis && !window.emGrupo?.() ? `<p class="fg${gratis() ? " ok" : ""}">${gratis() ? "Entrega grátis em Goiânia" : (LOJA.gratis - pares() === 1 ? "Falta 1 par" : `Faltam ${LOJA.gratis - pares()} pares`) + " para a entrega grátis em Goiânia"}</p>` : ""}<button class="bt v" id="enviar">Pedir no WhatsApp</button>${botaoPix(total(), gratis() ? "" : semTaxa())}</div>`;
+    <div class="pe">${desconto() ? `<div class="tot dsc"><span>Desconto por levar ${pares()} pares</span><span class="num">−${brl(desconto())}</span></div>` : ""}<div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div>${LOJA.gratis && !window.emGrupo?.() ? `<p class="fg${gratis() ? " ok" : ""}">${gratis() ? `Entrega grátis em ${LOJA.cidade}` : (LOJA.gratis - pares() === 1 ? "Falta 1 par" : `Faltam ${LOJA.gratis - pares()} pares`) + ` para a entrega grátis em ${LOJA.cidade}`}</p>` : ""}<button class="bt v" id="enviar">Pedir no WhatsApp</button>${botaoPix(total(), gratis() ? "" : semTaxa())}</div>`;
   $("#sacola .rola").scrollTop = t; if (foco) $(`#sacola [data-s="${foco}"]`)?.focus();
 }
 $("#sacola").onclick = e => {
@@ -508,7 +494,7 @@ $("#sacola").onclick = e => {
 /* ===== FAZER O PEDIDO =====
    Vale para um tênis só e para a sacola. O cliente preenche, o WhatsApp abre com tudo escrito, e se não abrir a tela dá outra saída.
    Os dados vão só na mensagem: nada fica gravado. */
-const cliente = {nome:"", fone:"", entrega:"Entrega", cep:"", rua:"", compl:"", bairro:"", cidade:"Goiânia, GO"};
+const cliente = {nome:"", fone:"", entrega:"Entrega", cep:"", rua:"", compl:"", bairro:"", cidade: LOJA.cidade + (LOJA.uf ? ", " + LOJA.uf : "")};
 const CAMPOS = [["nome","Seu nome","name","text",60],["fone","Telefone com DDD","tel-national","tel",16,"Ex.: 62 99999-9999"],["cep","CEP","postal-code","text",9,"Ex.: 74000-000"],["rua","Rua, quadra, lote ou número","street-address","text",90],["compl","Complemento ou referência (se tiver)","off","text",70],["bairro","Bairro","address-level3","text",50],["cidade","Cidade e estado","off","text",50]];
 const ENDER = ["cep","rua","compl","bairro","cidade"], nums = s => s.replace(/\D/g, "");
 let itens = [], daSacola = false, numPed = "";
@@ -517,14 +503,14 @@ const contaPed = () => daSacola ? {q: pares(), desc: desconto(), tot: total(), g
 /* no grupo tudo vai para um endereço só: quem preenche é quem criou */
 const convidado = () => !!window.emGrupo?.() && !window.donoGrupo?.();
 const soFabrica = () => fechaDia < 0 && itens.every(i => achar(i.id).fab), querEntrega = () => !convidado() && (soFabrica() || cliente.entrega === "Entrega");
-const emGoiania = () => /^goiania\b/.test(limpa(cliente.cidade.trim()));   // Aparecida de Goiânia é outra cidade
+const emGoiania = () => new RegExp("^" + limpa(LOJA.cidade).replace(/[^a-z ]/g, ".") + "(?![a-z])").test(limpa(cliente.cidade.trim()));   // nome igual no começo não basta: Aparecida de X é outra cidade
 /* v: quanto soma no pedido. null = a loja informa */
 function entregaPed(){
   if (convidado()) return {v: 0, t: ""};
   if (!querEntrega()) return {v: 0, t: "Retirada sem custo"};
   if (!emGoiania()) return {v: null, t: "Frete: a loja informa"};
-  if (window.emGrupo?.() || contaPed().gratis) return {v: 0, t: "Entrega grátis em Goiânia"};
-  return LOJA.taxa > 0 ? {v: LOJA.taxa, t: "Entrega em Goiânia"} : {v: null, t: "Frete: a loja informa"};
+  if (window.emGrupo?.() || contaPed().gratis) return {v: 0, t: `Entrega grátis em ${LOJA.cidade}`};
+  return LOJA.taxa > 0 ? {v: LOJA.taxa, t: `Entrega em ${LOJA.cidade}`} : {v: null, t: "Frete: a loja informa"};
 }
 const totalPed = () => Math.round((contaPed().tot + (entregaPed().v || 0)) * 100) / 100;
 const foneBr = s => { let n = nums(s); if (n.length > 11 && n.startsWith("55")) n = n.slice(2); return n.replace(/^0/, ""); };
@@ -541,7 +527,7 @@ function erroPed(){
 }
 function textoPed(){
   const c = contaPed(), t = k => cliente[k].trim().replace(/\s+/g, " "), n = foneBr(cliente.fone), ps = itens.map(i => achar(i.id)), en = entregaPed(), g = window.emGrupo?.();
-  return [`*NÚMERO CERTO*`, `*Pedido ${numPed}*`, LINHA,
+  return [`*${LOJA.nome.toUpperCase()}*`, `*Pedido ${numPed}*`, LINHA,
     itens.map((i, x) => `*${ps[x].nome}*\nNúmero *${i.n}*, ${i.q} ${i.q === 1 ? "par" : "pares"}\nCódigo ${cod(ps[x])}\n${brl(ps[x].v * i.q)}`).join("\n\n"), LINHA,
     ...(c.desc ? [`Desconto: -${brl(c.desc)}`] : []), ...(convidado() ? [] : [en.v > 0 ? `${en.t}: ${brl(en.v)}` : en.t]), `*TOTAL: ${brl(totalPed())}*${en.v === null ? " + frete" : ""}`, LINHA,
     `*Cliente*`, t("nome"), `(${n.slice(0, 2)}) ${n.slice(2, -4)}-${n.slice(-4)}`, "",
@@ -579,15 +565,16 @@ function pronto(){
   const cx = $("#pdB"), c = contaPed(), en = entregaPed(), ps = itens.map(i => achar(i.id)); $("#ped .rola").append(cx);
   window.Bilhete?.mostra(cx, {selo: `Pedido ${numPed}`, titulo: ps.length === 1 ? ps[0].nome : `${c.q} pares`, foto: foto(ps[0].fotos[0], 1000, 1000),
     linhas: [...itens.slice(0, 4).map((i, x) => [ps.length === 1 ? `Número ${i.n}${i.q > 1 ? `, ${i.q} pares` : ""}` : `${i.q}x ${ps[x].nome}, nº ${i.n}`, brl(ps[x].v * i.q)]), ...(itens.length > 4 ? [[`e mais ${itens.length - 4} na lista do pedido`, ""]] : []), ...(c.desc ? [["Desconto", "−" + brl(c.desc)]] : []), ...(en.t ? [[en.t, en.v > 0 ? brl(en.v) : ""]] : [])],
-    total: ["Total", brl(totalPed()) + (en.v === null ? "*" : "")], pe: cliente.nome.trim().slice(0, 40), codigo: numPed, nota: en.v === null ? "*Mais o frete. A loja confirma no WhatsApp." : "A loja confirma no WhatsApp antes de você pagar."}, `pedido-${numPed}`, `Pedido ${numPed} na Número Certo`);
+    total: ["Total", brl(totalPed()) + (en.v === null ? "*" : "")], pe: cliente.nome.trim().slice(0, 40), codigo: numPed, nota: en.v === null ? "*Mais o frete. A loja confirma no WhatsApp." : "A loja confirma no WhatsApp antes de você pagar."}, `pedido-${numPed}`, `Pedido ${numPed} na ${LOJA.nome}`);
   $("#pdA").href = u; $("#pdC").onclick = () => copiar(msg, "Pedido copiado. Cole na conversa com a loja"); $("#pdM").onclick = () => pedir(itens, daSacola);
   const px = $("#ped [data-pix]"); if (px) px.onclick = () => copiaPix(totalPed(), refPed());
 }
 $("#abreSac").onclick = () => { verSacola(); $("#sacola").showModal(); };
 
-document.querySelectorAll("[data-prazo]").forEach(x => LOJA.entrega ? x.textContent = LOJA.entrega + (LOJA.gratis ? `${fechaDia < 0 ? ". Entrega grátis em Goiânia" : ". Grátis"} a partir de ${LOJA.gratis} pares.` : "") : x.remove());
-$("#zapFlu").href = $("#falar").href = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Oi! Vim pela loja Número Certo.")}`;
-$("#chavePix").onclick = () => copiar(LOJA.pix.chave, "Chave Pix copiada (CNPJ)");
+document.querySelectorAll("[data-prazo]").forEach(x => LOJA.entrega ? x.textContent = LOJA.entrega + (LOJA.gratis ? `${fechaDia < 0 ? `. Entrega grátis em ${LOJA.cidade}` : ". Grátis"} a partir de ${LOJA.gratis} pares.` : "") : x.remove());
+$("#zapFlu").href = $("#falar").href = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(`Oi! Vim pela loja ${LOJA.nome}.`)}`;
+if (LOJA.zapFlutuante === false) $("#zapFlu").remove();
+if (!LOJA.pix.chave) $("#chavePix").remove(); else $("#chavePix").onclick = () => copiar(LOJA.pix.chave, "Chave Pix copiada");
 
 /* medida do pé */
 let medido = null;
@@ -605,7 +592,7 @@ if (cUrl) { tipo = "c:" + cUrl.col; lista(); $("#catalogo").scrollIntoView(); }
 /* link de pagamento que vai no bilhete: ?pg=centavos&r=referência. A chave Pix é sempre a da loja */
 const pg = Number(par.get("pg")), pgR = /^[A-Z0-9]{1,20}$/.test(par.get("r") || "") ? par.get("r") : "PEDIDO";
 if (Number.isInteger(pg) && pg > 0 && pg < 1e7 && pix(1, "X")) {
-  $("#ped").innerHTML = `<div class="l1"><h2 id="pdT">Pagar o pedido</h2><button class="x" data-fecha aria-label="Fechar">×</button></div><div class="rola"><div class="tot"><span>Total</span><b class="num">${brl(pg / 100)}</b></div><p class="pdP">Pague só depois que a loja confirmar seu pedido no WhatsApp. No aplicativo do banco, escolha Pix copia e cola. Confira se o recebedor é a Número Certo, CNPJ 31.451.128/0001-03.</p></div><div class="pe"><button class="bt v" id="pgC">Copiar Pix de ${brl(pg / 100)}</button></div>`;
+  $("#ped").innerHTML = `<div class="l1"><h2 id="pdT">Pagar o pedido</h2><button class="x" data-fecha aria-label="Fechar">×</button></div><div class="rola"><div class="tot"><span>Total</span><b class="num">${brl(pg / 100)}</b></div><p class="pdP">Pague só depois que a loja confirmar seu pedido no WhatsApp. No aplicativo do banco, escolha Pix copia e cola. Confira se o recebedor é ${LOJA.pix.nome}${LOJA.pix.mostra ? ", " + LOJA.pix.mostra : ""}.</p></div><div class="pe"><button class="bt v" id="pgC">Copiar Pix de ${brl(pg / 100)}</button></div>`;
   $("#pgC").onclick = () => copiaPix(pg / 100, pgR); $("#ped").showModal();
 }
 const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);

@@ -8,11 +8,11 @@ window.Bilhete = (() => {
     const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
     const esc = (t, px, y, o = {}) => { let s = o.s || 40; const w = o.w || 600, m = o.m || W - 2 * M - 120; do { x.font = `${w} ${s}px ${F}`; s -= 2; } while (x.measureText(t).width > m && s > 20); x.fillStyle = o.c || "#000"; x.textAlign = o.a || "left"; x.fillText(t, px, y); };
     const E = M + 60, D = W - M - 60, corte = H - 380;
-    x.fillStyle = "#e5000f"; x.fillRect(0, 0, W, H);
+    x.fillStyle = LOJA.cor; x.fillRect(0, 0, W, H);
     x.fillStyle = "#fff"; x.beginPath(); x.roundRect ? x.roundRect(M, M, W - 2 * M, H - 2 * M, 36) : x.rect(M, M, W - 2 * M, H - 2 * M); x.fill();
-    x.fillStyle = "#e5000f"; for (const p of [M, W - M]) { x.beginPath(); x.arc(p, corte, 34, 0, 7); x.fill(); }
+    x.fillStyle = LOJA.cor; for (const p of [M, W - M]) { x.beginPath(); x.arc(p, corte, 34, 0, 7); x.fill(); }
     x.strokeStyle = "#000"; x.lineWidth = 4; x.setLineDash([16, 14]); x.beginPath(); x.moveTo(M + 56, corte); x.lineTo(W - M - 56, corte); x.stroke(); x.setLineDash([]);
-    esc("Número Certo", E, M + 92, {w: 900, s: 44, m: 420}); esc(selo, D, M + 90, {w: 700, s: 34, a: "right", m: 400, c: "#c4000d"});
+    esc(LOJA.nome, E, M + 92, {w: 900, s: 44, m: 420}); esc(selo, D, M + 90, {w: 700, s: 34, a: "right", m: 400, c: LOJA.corPapel});
     const alt = linhas.length > 3 ? 330 : 430, topo = M + 130;
     if (img) { const k = Math.min((D - E) / img.width, alt / img.height), w = img.width * k, h = img.height * k; x.globalCompositeOperation = "multiply"; x.drawImage(img, (W - w) / 2, topo + (alt - h) / 2, w, h); x.globalCompositeOperation = "source-over"; }
     let y = topo + alt + 86; esc(titulo, E, y, {w: 900, s: 74}); y += 28;

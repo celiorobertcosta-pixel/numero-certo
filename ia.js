@@ -7,16 +7,16 @@ const VENDEDORA = {
   ia: ""     // vazio = modo simples. "api/ia" = I.A. completa (só na Cloudflare, com a chave)
 };
 (() => {
-  if (!VENDEDORA.ligada) return;
+  if (!VENDEDORA.ligada || LOJA.vendedora === false) return;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   document.head.append(el("style", 0, `
 .iabt{position:fixed;right:84px;bottom:calc(19px + env(safe-area-inset-bottom));z-index:20;min-height:52px;padding:0 20px;border-radius:26px;background:#fff;color:#000;font-weight:780;box-shadow:0 6px 24px #000a}.iabt:hover{background:#ddd}
 #ia{margin:auto 16px 16px auto;width:min(430px,calc(100% - 32px));height:min(680px,calc(100dvh - 32px));max-height:none;border-radius:18px;background:#141416;overflow:hidden}#ia[open]{display:grid;grid-template-rows:auto 1fr auto}
-.iat{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--verm)}.iat h2{font-size:20px;font-weight:860;font-stretch:112%;line-height:1.15}.iat p{font-size:14px;margin-top:2px}.iat .x{background:var(--verm-esc)}
+.iat{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--verm);color:var(--sobre)}.iat h2{font-size:20px;font-weight:860;font-stretch:112%;line-height:1.15}.iat p{font-size:14px;margin-top:2px}.iat .x{background:var(--verm-esc);color:var(--sobre)}
 .iac{overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
 .iam{max-width:86%;padding:11px 14px;border-radius:14px;line-height:1.42;white-space:pre-line;overflow-wrap:anywhere}.iam.l{background:#26262b;align-self:flex-start;border-bottom-left-radius:4px}.iam.c{background:#fff;color:#000;align-self:flex-end;border-bottom-right-radius:4px}.iam.p{color:var(--cinza)}
 .iap{display:grid;gap:8px}.iap button{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;text-align:left;background:#26262b;border-radius:12px;overflow:hidden;padding:0 14px 0 0;min-height:76px}.iap button:hover{background:var(--fio)}.iap img{width:76px;height:100%;min-height:76px;object-fit:cover}.iap b{display:block;font-size:17px}.iap small{display:block;color:var(--cinza);font-size:14px;line-height:1.35}.iap .v{font-weight:820}
-.ias{display:flex;flex-wrap:wrap;gap:8px}.ias button,.ias a{min-height:44px;display:inline-flex;align-items:center;padding:0 15px;border-radius:22px;border:1.5px solid #74747e;font-weight:680;font-size:15px;text-decoration:none;color:#fff}.ias :is(button,a):hover{border-color:#fff}.ias a{background:var(--verm);border-color:var(--verm)}
+.ias{display:flex;flex-wrap:wrap;gap:8px}.ias button,.ias a{min-height:44px;display:inline-flex;align-items:center;padding:0 15px;border-radius:22px;border:1.5px solid #74747e;font-weight:680;font-size:15px;text-decoration:none;color:#fff}.ias :is(button,a):hover{border-color:#fff}.ias a{background:var(--verm);border-color:var(--verm);color:var(--sobre)}
 .iaf{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--fio)}.iaf input{height:50px;min-width:0;border:1.5px solid #74747e;border-radius:10px;background:var(--carvao);padding:0 14px;font-size:16px}.iaf p{grid-column:1/-1;font-size:13px;color:var(--cinza)}
 .aviso{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
@@ -60,10 +60,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
     [/\b(retir\w*|buscar)\b/, () => loja("a retirada", /retirada/)],
     [/\b(nota fiscal|nota)\b/, () => loja("a nota fiscal", /nota fiscal/)],
     [/\b(garantia|defeito|descol\w*|rasg\w*)\b/, () => loja("garantia", /garantia/)],
-    [/\b(desconto|menos|abaixa|baixar|negoci|chora)\w*/, () => ({texto: `${ds.porPar ? `Consigo sim: levando ${ds.apartir} pares ou mais, cada um sai ${brl(ds.porPar)} mais barato. O desconto entra sozinho na sacola.` : "O preço é o da foto, sem pegadinha."}${LOJA.gratis ? ` E com ${LOJA.gratis} pares a entrega em Goiânia é grátis.` : ""}`, chips: ["Mais baratos"]})],
+    [/\b(desconto|menos|abaixa|baixar|negoci|chora)\w*/, () => ({texto: `${ds.porPar ? `Consigo sim: levando ${ds.apartir} pares ou mais, cada um sai ${brl(ds.porPar)} mais barato. O desconto entra sozinho na sacola.` : "O preço é o da foto, sem pegadinha."}${LOJA.gratis ? ` E com ${LOJA.gratis} pares a entrega em ${LOJA.cidade} é grátis.` : ""}`, chips: ["Mais baratos"]})],
     [/\b(origina(l|is)|replica|falso|primeira linha|marca)\b/, () => loja("a marca", /marca|origina/)],
     [/\b(troc\w*|devol\w*|arrepend\w*|nao serv\w*)\b/, () => ({texto: (regra(/troca/) || "Comprou pela internet, você tem 7 dias depois de receber para desistir. Para trocar o número, combine direto com a loja.") + "\n\nPara acertar de primeira, meça o pé: eu digo o seu número.", zap: "Oi! Preciso falar sobre troca.", zapTexto: "Falar sobre troca", chips: ["Não sei meu número"]})],
-    [/\b(entreg\w*|frete|prazo|chega\w*|demora|hoje|amanha|24 ?h\w*|urgente|bairro)\b/, () => window.emGrupo?.() ? {texto: `${DOGRUPO.entrega}. ${DOGRUPO.entregaRegra}`, segue: true} : ({texto: `${LOJA.entrega}. ${LOJA.entregaRegra}${LOJA.gratis ? ` Grátis em Goiânia a partir de ${LOJA.gratis} pares.` : ""}`, segue: true})],
+    [/\b(entreg\w*|frete|prazo|chega\w*|demora|hoje|amanha|24 ?h\w*|urgente|bairro)\b/, () => window.emGrupo?.() ? {texto: `${DOGRUPO.entrega}. ${DOGRUPO.entregaRegra}`, segue: true} : ({texto: `${LOJA.entrega}. ${LOJA.entregaRegra}${LOJA.gratis ? ` Grátis em ${LOJA.cidade} a partir de ${LOJA.gratis} pares.` : ""}`, segue: true})],
     [/\b(pix|pag(o|a|ar|amento)|cartao|parcel\w*|dinheiro|boleto)\b/, () => ({texto: regra(/pagamento/) || "O pagamento é por Pix, e só depois que a loja confirmar o seu par no WhatsApp.", zap: "Oi! Quero saber as formas de pagamento.", zapTexto: "Perguntar à loja"})],
     [/\b(atendente|humano|pessoa de verdade|vendedor\w*|whats\w*|telefone|endereco|loja fisica)\b/, () => ({texto: "Claro. A loja responde no WhatsApp.", zap: "Oi! Vim pelo site e quero ajuda."})]
   ];
@@ -122,7 +122,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
       const perto = [...(noTipo.length ? noTipo : base)].sort((a, b) => a.v - b.v).slice(0, 2);
       return {texto: `${abre} ${mem.max ? `Até ${brl(mem.max)} não tem${mem.tipo ? " " + mem.tipo.toLowerCase() : ""} no ${mem.n}.` : `Não tem ${mem.tipo.toLowerCase()} no ${mem.n}.`} O mais perto é ${perto.length > 1 ? "isto aqui" : "este"}.`.trim(), produtos: perto, zap: avisa, zapTexto: "Avise quando chegar", chips: mem.tipo ? ["Qualquer tipo"] : []};
     }
-    const cena = mem.cena || "Para você", q = Number((o.s.match(/\b(\d)\s*pares\b/) || [])[1]) || 0, leva = q >= ds.apartir && ds.porPar ? ` Com ${q} pares, cada um sai ${brl(ds.porPar)} mais barato${LOJA.gratis && q >= LOJA.gratis ? " e a entrega em Goiânia é grátis" : ""}.` : "";
+    const cena = mem.cena || "Para você", q = Number((o.s.match(/\b(\d)\s*pares\b/) || [])[1]) || 0, leva = q >= ds.apartir && ds.porPar ? ` Com ${q} pares, cada um sai ${brl(ds.porPar)} mais barato${LOJA.gratis && q >= LOJA.gratis ? " e a entrega em ${LOJA.cidade} é grátis" : ""}.` : "";
     return {texto: `${abre} ${cena}, no ${mem.n}${mem.max ? `, até ${brl(mem.max)}` : ""}: ${usa.length === 1 ? "achei este" : `separei ${usa.length}`}.${leva} Toque no que chamar sua atenção.`.trim(), produtos: usa, chips: [...(novos.length > usa.length || o.outros ? ["Ver outros"] : []), ...(mem.max ? [] : [TETO]), "Como é a entrega?"]};
   }
 

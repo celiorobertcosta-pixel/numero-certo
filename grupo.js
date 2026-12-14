@@ -1,7 +1,7 @@
 /* ===== COMPRA EM GRUPO =====
    Quem cria recebe um link com o nome dele. Quem entra pelo link pede normalmente, e o pedido chega com o código do grupo.
    A loja conta os pares no WhatsApp e anota em grupos.txt (ex.: ANA-7K2P 8); "Atualizar modelos.bat" mostra a contagem aqui. */
-const GRUPO = {
+const GRUPO = Object.assign({
   ligado: true,    // true = aparece para todos. false = só no computador da loja ou com ?grupo=1 no endereço
   pares: 12,
   dias: 5,         // prazo total do grupo
@@ -9,9 +9,10 @@ const GRUPO = {
   // o preço de grupo de cada tênis vem da planilha ("Desconto na compra em grupo"), nunca abaixo do mínimo da fábrica
   premioRapido: "2 pares", premio: "1 par",   // do anfitrião, quando o grupo fecha com tudo pago
   limite: "À escolha, cada um até o valor médio dos pares do grupo. Sai quando todos os pares estiverem pagos."
-};
+}, LOJA.grupo);   // LOJA.grupo vem da tela Editar site
 (() => {
-  const teste = !GRUPO.ligado;
+  if (GRUPO.desligado) return;
+  const teste = !GRUPO.ligado, um = !GRUPO.premioRapido;   // um = prêmio único
   if (teste && !par.has("grupo") && noAr()) return;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const CODIGO = /^[A-Z]{2,8}-[A-Z0-9]{4}$/, DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -24,7 +25,7 @@ const GRUPO = {
   PRODUTOS.forEach(p => { p.cheio = p.v; p.g = p.g > 0 && p.g < p.v ? p.g : p.v; });
   const ate = Math.max(...PRODUTOS.map(p => Math.floor((1 - p.g / p.cheio) * 100 + .3))), rs = `até ${ate}%`, cedo = g => { const d = new Date(g.ate + "T23:59:59"); d.setDate(d.getDate() - (GRUPO.dias - GRUPO.rapido)); return d; };
   const diaD = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
-  window.sobreGrupo = `Na compra em grupo, cada par sai ${rs} mais barato, mesmo levando um só. O preço de grupo aparece em cada tênis. Precisa juntar ${GRUPO.pares} pares em até ${GRUPO.dias} dias, de qualquer modelo e número. Quem cria o grupo ganha ${GRUPO.premioRapido} se fechar em ${GRUPO.rapido} dias, ou ${GRUPO.premio} se fechar até o dia ${GRUPO.dias}. A entrega é em um endereço só, o de quem criou, e em Goiânia é grátis.`;
+  window.sobreGrupo = `Na compra em grupo, cada par sai ${rs} mais barato, mesmo levando um só. O preço de grupo aparece em cada tênis. Precisa juntar ${GRUPO.pares} pares em até ${GRUPO.dias} dias, de qualquer modelo e número. Quem cria o grupo ganha ${um ? `${GRUPO.premio} quando ele fechar` : `${GRUPO.premioRapido} se fechar em ${GRUPO.rapido} dias, ou ${GRUPO.premio} se fechar até o dia ${GRUPO.dias}`}. A entrega é em um endereço só, o de quem criou, e em ${LOJA.cidade} é grátis.`;
   const aberto = () => g && fim(g) >= Date.now();
   const extenso = g => porExtenso(fim(g));
   /* link curto, com foto própria no WhatsApp: g/?DUDU-CPHV-1912 (código e dia/mês). Nome composto vai no fim */
@@ -34,7 +35,7 @@ const GRUPO = {
   const waLoja = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
   const txConvite = () => [`*Bora comprar tênis em grupo?*`, LINHA, `*${rs[0].toUpperCase() + rs.slice(1)} mais barato* em cada par`, "Qualquer modelo e número", `Precisamos de *${GRUPO.pares} pares* até *${extenso(g)}*`, g.meu ? "A entrega vem toda para mim" : `A entrega vai toda para ${g.nome}`, LINHA, "*Entre e escolha o seu:*", convite()].join("\n");
   const waConvite = () => "https://wa.me/?text=" + encodeURIComponent(txConvite());
-  const bilhete = () => { const cx = el("div", "bil"); cx.hidden = true; window.Bilhete && setTimeout(() => Bilhete.mostra(cx, {selo: "Compra em grupo", titulo: `${rs[0].toUpperCase() + rs.slice(1)} mais barato`, foto: "bilhete-grupo.webp", linhas: [["Qualquer modelo e número", ""], [`Juntando ${GRUPO.pares} pares`, ""], [`Até ${extenso(g)}`, ""]], pe: `Convite de ${g.nome}`, codigo: g.id, nota: "Entre pelo link e escolha o seu tênis."}, `grupo-${g.id}`, txConvite())); return cx; };
+  const bilhete = () => { const cx = el("div", "bil"); cx.hidden = true; window.Bilhete && setTimeout(() => Bilhete.mostra(cx, {selo: "Compra em grupo", titulo: `${rs[0].toUpperCase() + rs.slice(1)} mais barato`, foto: LOJA.fotoGrupo, linhas: [["Qualquer modelo e número", ""], [`Juntando ${GRUPO.pares} pares`, ""], [`Até ${extenso(g)}`, ""]], pe: `Convite de ${g.nome}`, codigo: g.id, nota: "Entre pelo link e escolha o seu tênis."}, `grupo-${g.id}`, txConvite())); return cx; };
 
   /* todo pedido feito dentro do grupo leva o código, e o Pix só vai quando o grupo fechar */
   window.emGrupo = () => !!aberto();
@@ -47,7 +48,7 @@ const GRUPO = {
 .gru h2{font-size:clamp(23px,2.6vw,34px);font-weight:880;font-stretch:115%;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
 .gru p{margin-top:8px;max-width:58ch;font-size:16px;color:#333}.gru p b{color:#000}
 .gan{display:grid;grid-template-columns:repeat(2,auto);gap:8px;margin-top:14px;max-width:440px}.gan strong,.gan small{grid-column:1/-1}.gan strong{font-size:16px;font-weight:800}.gan small{font-size:14px;line-height:1.35;color:#555}
-.gan div{background:var(--verm);color:#fff;border-radius:10px;padding:10px 14px}.gan div b{display:block;font-size:24px;font-weight:880;line-height:1.1}.gan div span{font-size:14px}.gan div.foi{background:#555}.pg{margin-top:2px;font-size:15px;line-height:1.3;color:var(--cinza)}.pin .pg b{font-size:inherit;color:#fff;font-weight:800}.fg{margin:10px 0;color:#e2e2e8}.fg.cx{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--verm);color:#fff;border-radius:12px;padding:12px 14px}.fg.cx span{font-size:15px;line-height:1.3}.fg.cx b{display:block;font-size:25px;font-weight:880;line-height:1.15}.fg.cx small{font-size:14px}.fg.cx .bt{flex:none;padding:0 16px}
+.gan div{background:var(--verm);color:var(--sobre);border-radius:10px;padding:10px 14px}.gan div b{display:block;font-size:24px;font-weight:880;line-height:1.1}.gan div span{font-size:14px}.gan div.foi{background:#555;color:#fff}.pg{margin-top:2px;font-size:15px;line-height:1.3;color:var(--cinza)}.pin .pg b{font-size:inherit;color:#fff;font-weight:800}.fg{margin:10px 0;color:#e2e2e8}.fg.cx{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--verm);color:var(--sobre);border-radius:12px;padding:12px 14px}.fg.cx span{font-size:15px;line-height:1.3}.fg.cx b{display:block;font-size:25px;font-weight:880;line-height:1.15}.fg.cx small{font-size:14px}.fg.cx .bt{flex:none;padding:0 16px}
 .gru .nt{font-size:14px;color:#555}
 #grupo .gan{margin-top:16px}#grupo .gan small{color:var(--cinza)}
 .gru .bts{display:flex;flex-wrap:wrap;gap:8px}.gru .bt.o{border-color:#000;color:#000}.gru .bt.o:hover{background:#000;color:#fff}
@@ -82,7 +83,7 @@ const GRUPO = {
     const w = el("div", "wrap"), tx = el("div"), bs = el("div", "bts"), p = el("p");
     if (!g) {
       tx.append(el("h2", 0, `Junte ${GRUPO.pares} pares com os amigos`), p);
-      p.textContent = `Você cria o grupo e manda o link. Cada par sai ${rs} mais barato, de qualquer modelo e número. O preço de grupo já aparece em cada tênis, e só se paga depois que fechar. A entrega vai toda para o seu endereço, grátis em Goiânia.`;
+      p.textContent = `Você cria o grupo e manda o link. Cada par sai ${rs} mais barato, de qualquer modelo e número. O preço de grupo já aparece em cada tênis, e só se paga depois que fechar. A entrega vai toda para o seu endereço, grátis em ${LOJA.cidade}.`;
       tx.append(ganho());
       bs.append(bt("v", "Criar meu grupo", criar));
     } else {
@@ -101,7 +102,7 @@ const GRUPO = {
   /* o que o anfitrião ganha, com as datas quando o grupo já existe */
   function ganho(gr){
     const b = el("div", "gan"); b.append(el("strong", 0, "O anfitrião ganha"));
-    [[GRUPO.premioRapido, gr ? `fechando até ${diaD(cedo(gr))}` : `fechando em ${GRUPO.rapido} dias`, gr && cedo(gr) < Date.now()], [GRUPO.premio, gr ? `fechando até ${dia(gr)}` : `fechando até o dia ${GRUPO.dias}`]].forEach(([q, t, foi]) => { const d = el("div", foi ? "foi" : ""); d.append(el("b", 0, q), el("span", 0, foi ? "prazo encerrado" : t)); b.append(d); });
+    [...(um ? [] : [[GRUPO.premioRapido, gr ? `fechando até ${diaD(cedo(gr))}` : `fechando em ${GRUPO.rapido} dias`, gr && cedo(gr) < Date.now()]]), [GRUPO.premio, gr ? `fechando até ${dia(gr)}` : `fechando até o dia ${GRUPO.dias}`]].forEach(([q, t, foi]) => { const d = el("div", foi ? "foi" : ""); d.append(el("b", 0, q), el("span", 0, foi ? "prazo encerrado" : t)); b.append(d); });
     b.append(el("small", 0, GRUPO.limite)); return b;
   }
   function criar(){
@@ -121,7 +122,7 @@ const GRUPO = {
   function chamar(novo){
     const p = el("p"); p.append("Código ", el("b", 0, g.id), `, aberto até ${dia(g)}.`);
     dlg.replaceChildren(cab(novo === true ? "Seu link está pronto" : "Convide para o grupo"), p);
-    if (g.meu) dlg.append(el("p", 0, "Primeiro avise a loja, para o grupo valer. Depois mande o convite."), lk("v", "1. Registrar na loja", waLoja(["*NÚMERO CERTO*", "*Abrir grupo de compra*", LINHA, "*Código*", g.id, "", "*Anfitrião*", g.nome, "", "*Meta*", `${GRUPO.pares} pares até ${extenso(g)}`, "", "*Prêmio do anfitrião*", `${GRUPO.premioRapido}, fechando até ${porExtenso(cedo(g))}`, `${GRUPO.premio}, fechando até ${extenso(g)}`, LINHA, "*Link do grupo:*", convite()].join("\n"))));
+    if (g.meu) dlg.append(el("p", 0, "Primeiro avise a loja, para o grupo valer. Depois mande o convite."), lk("v", "1. Registrar na loja", waLoja([`*${LOJA.nome.toUpperCase()}*`, "*Abrir grupo de compra*", LINHA, "*Código*", g.id, "", "*Anfitrião*", g.nome, "", "*Meta*", `${GRUPO.pares} pares até ${extenso(g)}`, "", "*Prêmio do anfitrião*", ...(um ? [] : [`${GRUPO.premioRapido}, fechando até ${porExtenso(cedo(g))}`]), `${GRUPO.premio}, fechando até ${extenso(g)}`, LINHA, "*Link do grupo:*", convite()].join("\n"))));
     dlg.append(lk(g.meu ? "b" : "v", (g.meu ? "2. " : "") + "Convidar no WhatsApp", waConvite()), bt("o", "Copiar link do grupo", () => { copiar(convite(), "Link do grupo copiado"); dlg.close(); }), bilhete());
     if (!dlg.open) dlg.showModal();
   }
