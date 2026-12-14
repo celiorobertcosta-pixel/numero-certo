@@ -26,15 +26,20 @@ const GRUPO = {
   const diaD = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
   window.sobreGrupo = `Na compra em grupo, cada par sai ${rs} mais barato, mesmo levando um só. O preço de grupo aparece em cada tênis. Precisa juntar ${GRUPO.pares} pares em até ${GRUPO.dias} dias, de qualquer modelo e número. Quem cria o grupo ganha ${GRUPO.premioRapido} se fechar em ${GRUPO.rapido} dias, ou ${GRUPO.premio} se fechar até o dia ${GRUPO.dias}. A entrega é em um endereço só, o de quem criou, e em Goiânia é grátis.`;
   const aberto = () => g && fim(g) >= Date.now();
-  const convite = () => { const u = new URL(location.href.split(/[?#]/)[0]); u.search = new URLSearchParams({gr: g.id, de: g.nome, ate: g.ate, ...(teste ? {grupo: 1} : {})}); return u.href; };
+  const extenso = g => porExtenso(fim(g));
+  /* link curto, com foto própria no WhatsApp: g/?DUDU-CPHV-1912 (código e dia/mês). Nome composto vai no fim */
+  const convite = () => { if (noAr() && !teste) { const s = limpa(g.nome).replace(/[^a-z ]/g, "").trim(); return new URL(`g/?${g.id}-${g.ate.slice(8)}${g.ate.slice(5, 7)}${/ /.test(s) || s.length > 8 ? "-" + s.replace(/ +/g, ".") : ""}`, location.href.split(/[?#]/)[0]).href; }
+    const u = new URL(location.href.split(/[?#]/)[0]); u.search = new URLSearchParams({gr: g.id, de: g.nome, ate: g.ate, ...(teste ? {grupo: 1} : {})}); return u.href; };
   const falta = () => { const d = Math.floor((fim(g) - Date.now()) / 864e5); return d < 1 ? "Último dia" : d === 1 ? "Falta 1 dia" : `Faltam ${d} dias`; };
   const waLoja = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
-  const waConvite = () => "https://wa.me/?text=" + encodeURIComponent(`Montei um grupo para comprar tênis junto na Número Certo.\nPrecisamos fechar ${GRUPO.pares} pares até ${dia(g)}. Vale qualquer modelo e qualquer número, com ${rs} de desconto em cada par. A entrega vem toda para mim.\n\nEntre por aqui e escolha o seu:\n${convite()}`);
+  const txConvite = () => [`*Bora comprar tênis em grupo?*`, LINHA, `*${rs[0].toUpperCase() + rs.slice(1)} mais barato* em cada par`, "Qualquer modelo e número", `Precisamos de *${GRUPO.pares} pares* até *${extenso(g)}*`, g.meu ? "A entrega vem toda para mim" : `A entrega vai toda para ${g.nome}`, LINHA, "*Entre e escolha o seu:*", convite()].join("\n");
+  const waConvite = () => "https://wa.me/?text=" + encodeURIComponent(txConvite());
+  const bilhete = () => { const cx = el("div", "bil"); cx.hidden = true; window.Bilhete && setTimeout(() => Bilhete.mostra(cx, {selo: "Compra em grupo", titulo: `${rs[0].toUpperCase() + rs.slice(1)} mais barato`, foto: "bilhete-grupo.webp", linhas: [["Qualquer modelo e número", ""], [`Juntando ${GRUPO.pares} pares`, ""], [`Até ${extenso(g)}`, ""]], pe: `Convite de ${g.nome}`, codigo: g.id, nota: "Entre pelo link e escolha o seu tênis."}, `grupo-${g.id}`, txConvite())); return cx; };
 
   /* todo pedido feito dentro do grupo leva o código, e o Pix só vai quando o grupo fechar */
   window.emGrupo = () => !!aberto();
   window.donoGrupo = () => !!(aberto() && g.meu);
-  window.notaGrupo = t => aberto() ? t.split("\n\nPix copia e cola")[0] + `\n\nGrupo: ${g.id} (${g.nome}), até ${dia(g)}\nPreço de grupo: vale quando fechar ${GRUPO.pares} pares. Pago só depois disso.` : t;
+  window.notaGrupo = t => aberto() ? t + `\n${LINHA}\n*Grupo ${g.id}*\nCriado por ${g.nome}, até ${extenso(g)}\nO preço de grupo vale quando fechar ${GRUPO.pares} pares. Pago só depois disso.` : t;
 
   document.head.append(el("style", 0, `
 .gru{background:#fff;color:#000;padding:26px 0}
@@ -116,8 +121,8 @@ const GRUPO = {
   function chamar(novo){
     const p = el("p"); p.append("Código ", el("b", 0, g.id), `, aberto até ${dia(g)}.`);
     dlg.replaceChildren(cab(novo === true ? "Seu link está pronto" : "Convide para o grupo"), p);
-    if (g.meu) dlg.append(el("p", 0, "Primeiro avise a loja, para o grupo valer. Depois mande o convite."), lk("v", "1. Registrar na loja", waLoja(`Oi! Quero abrir um grupo de compra.\n\nCódigo: *${g.id}*\nNome: ${g.nome}\nMeta: ${GRUPO.pares} pares até ${dia(g)}\nPrêmio: ${GRUPO.premioRapido} até ${diaD(cedo(g))}, ou ${GRUPO.premio} até ${dia(g)}\nLink: ${convite()}`)));
-    dlg.append(lk(g.meu ? "b" : "v", (g.meu ? "2. " : "") + "Convidar no WhatsApp", waConvite()), bt("o", "Copiar link do grupo", () => { copiar(convite(), "Link do grupo copiado"); dlg.close(); }));
+    if (g.meu) dlg.append(el("p", 0, "Primeiro avise a loja, para o grupo valer. Depois mande o convite."), lk("v", "1. Registrar na loja", waLoja(["*NÚMERO CERTO*", "*Abrir grupo de compra*", LINHA, "*Código*", g.id, "", "*Anfitrião*", g.nome, "", "*Meta*", `${GRUPO.pares} pares até ${extenso(g)}`, "", "*Prêmio do anfitrião*", `${GRUPO.premioRapido}, fechando até ${porExtenso(cedo(g))}`, `${GRUPO.premio}, fechando até ${extenso(g)}`, LINHA, "*Link do grupo:*", convite()].join("\n"))));
+    dlg.append(lk(g.meu ? "b" : "v", (g.meu ? "2. " : "") + "Convidar no WhatsApp", waConvite()), bt("o", "Copiar link do grupo", () => { copiar(convite(), "Link do grupo copiado"); dlg.close(); }), bilhete());
     if (!dlg.open) dlg.showModal();
   }
   faixa(); setInterval(() => dlg.open || faixa(), 6e5);

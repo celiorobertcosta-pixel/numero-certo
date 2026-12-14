@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite: compra em grupo na Número Certo</title>
+<meta property="og:title" content="Convite: compra de tênis em grupo"><meta property="og:description" content="Entre, escolha seu número e pague o preço de grupo."><meta property="og:image" content="https://celiorobertcosta-pixel.github.io/numero-certo/previa-grupo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+</head><body style="background:#0b0b0c"><a style="color:#fff" href="../">Ver os tênis</a><script>
+/* ?DUDU-CPHV-1912 vira o endereço completo do grupo */
+const m=/^\?([A-Z]{2,8})-([A-Z0-9]{4})-(\d\d)(\d\d)(?:-([a-z.]{2,24}))?/.exec(location.search);
+if(m){const h=new Date();let a=h.getFullYear();const d=new Date(a,m[4]-1,+m[3]);if(h-d>180*864e5)a++;else if(d-h>180*864e5)a--;
+const nome=(m[5]||m[1].toLowerCase()).split(".").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ");
+location.replace("../?"+new URLSearchParams({gr:m[1]+"-"+m[2],de:nome,ate:a+"-"+m[4]+"-"+m[3]}))}else location.replace("../");
+</script></body></html>
