@@ -147,6 +147,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .vb{position:absolute;inset:auto 0 0;padding:70px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000000d9 45%);display:grid;gap:9px}.vn{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:4px}.vn h2{font-size:28px;font-weight:880;line-height:1.1}.vn b{font-size:24px;font-weight:860;white-space:nowrap}
 .vb .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}.vb .bt.o{background:#00000080;border-color:#fff}
 @media(max-width:600px){#vid{width:100%;height:100dvh;border-radius:0}}
+.dsc{font-size:15px;color:#7fe0a3}
 .npix{font-size:14px;line-height:1.35;color:var(--cinza);margin:0;text-align:center}
 .fale{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.fale .bt{color:#fff}
 .acoes .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -246,6 +247,7 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
 const LOJA = {
   entrega: "Entrega em Goiânia em até 24 horas",   // vazio = não mostra prazo
   entregaRegra: "O prazo conta a partir do pagamento. Outras cidades, a combinar.",
+  desconto: {apartir: 2, porPar: 0},   // R$ a menos em cada par, levando 2 ou mais. porPar 0 = desligado
   gratis: 3,   // entrega grátis em Goiânia a partir de quantos pares. 0 = desligado
   whatsapp: "5562982196505",   // ex.: "5562999999999". Vazio = o WhatsApp pergunta para quem enviar
   pix: { chave: "31451128000103", nome: "NUMERO CERTO", cidade: "GOIANIA" }  // celular com +55, CPF/CNPJ só números. Vazio = pedido vai sem Pix
@@ -270,6 +272,7 @@ const PRODUTOS = window.PRODUTOS_LOJA || [
  {id:14,nome:"Bolha",tipo:"Infantil",v:119.9,num:[20,33],falta:[28],alt:.9,fotos:["1624958797025-b119e2fa2b53"]}
 ];
 
+Object.assign(LOJA, window.REGRAS?.loja);   // aba "Regras da loja" da planilha
 const $ = s => document.querySelector(s);
 const foto = f => /[./]/.test(f) ? f : `demo/${f}.jpg`;
 const cod = p => p.cod || "NC-" + String(p.id).padStart(2, "0");
@@ -439,7 +442,9 @@ $("#prod").onclick = e => {
 };
 
 /* sacola */
-const pares = () => sacola.reduce((s, i) => s + i.q, 0), total = () => sacola.reduce((s, i) => s + Math.round(achar(i.id).v * 100) * i.q, 0) / 100;
+const pares = () => sacola.reduce((s, i) => s + i.q, 0), cheio = () => sacola.reduce((s, i) => s + Math.round(achar(i.id).v * 100) * i.q, 0) / 100;
+const desconto = () => LOJA.desconto?.porPar > 0 && LOJA.desconto.apartir > 0 && !window.emGrupo?.() && pares() >= LOJA.desconto.apartir ? pares() * LOJA.desconto.porPar : 0;
+const total = () => Math.round((cheio() - desconto()) * 100) / 100;
 const gratis = () => LOJA.gratis > 0 && pares() >= LOJA.gratis;
 function verSacola(foco){
   const t = $(".rola")?.scrollTop || 0, cab = `<div class="l1"><h2>Sacola</h2><button class="x" data-fecha aria-label="Fechar">×</button></div>`;
@@ -448,7 +453,7 @@ function verSacola(foco){
     <label class="campo">Seu nome<input id="cNome" autocomplete="name"></label>
     <label class="campo">Como quer receber<select id="cEnt"><option>Entrega</option><option>Retirada</option></select></label>
     <label class="campo" id="cLL">Bairro e cidade<input id="cLocal"></label>${LOJA.entrega ? `<p class="pz"><b>${LOJA.entrega}.</b> ${LOJA.entregaRegra}</p>` : ""}</div>
-    <div class="pe"><div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div>${LOJA.gratis ? `<p class="fg${gratis() ? " ok" : ""}">${gratis() ? "Entrega grátis em Goiânia" : (LOJA.gratis - pares() === 1 ? "Falta 1 par" : `Faltam ${LOJA.gratis - pares()} pares`) + " para a entrega grátis em Goiânia"}</p>` : ""}<div class="erro" id="erro" role="alert"></div><a class="bt v" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>${botaoPix(total(), gratis() ? "" : " O frete é combinado à parte.")}</div>`;
+    <div class="pe">${desconto() ? `<div class="tot dsc"><span>Desconto por levar ${pares()} pares</span><span class="num">−${brl(desconto())}</span></div>` : ""}<div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div>${LOJA.gratis ? `<p class="fg${gratis() ? " ok" : ""}">${gratis() ? "Entrega grátis em Goiânia" : (LOJA.gratis - pares() === 1 ? "Falta 1 par" : `Faltam ${LOJA.gratis - pares()} pares`) + " para a entrega grátis em Goiânia"}</p>` : ""}<div class="erro" id="erro" role="alert"></div><a class="bt v" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>${botaoPix(total(), gratis() ? "" : " O frete é combinado à parte.")}</div>`;
   $("#cNome").value = cliente.nome; $("#cEnt").value = cliente.entrega; $("#cLocal").value = cliente.local;
   const m = () => $("#cLL").style.display = cliente.entrega === "Entrega" ? "" : "none"; m();
   $("#cNome").oninput = e => cliente.nome = e.target.value; $("#cLocal").oninput = e => cliente.local = e.target.value; $("#cEnt").onchange = e => { cliente.entrega = e.target.value; m(); };
@@ -461,7 +466,7 @@ $("#sacola").onclick = e => {
   if (e.target.id !== "enviar") return;
   const ent = cliente.entrega === "Entrega", er = !cliente.nome.trim() ? ["#cNome", "Escreva seu nome para pedir."] : ent && !cliente.local.trim() ? ["#cLocal", "Escreva o bairro e a cidade da entrega."] : null;
   $("#erro").textContent = er ? er[1] : ""; if (er) { e.preventDefault(); return $(er[0]).focus(); }
-  e.target.href = zap(["Oi! Quero pedir:", "", ...sacola.map(i => { const p = achar(i.id); return `• ${i.q}x *${p.nome}* (${cod(p)}), nº ${i.n}: ${brl(p.v * i.q)}`; }), "", `*Total: ${brl(total())}*${ent ? gratis() ? " (entrega grátis em Goiânia)" : " + frete" : ""}`, `Nome: ${cliente.nome.trim()}`, ent ? `Entrega: ${cliente.local.trim()}${LOJA.entrega ? `\nPrazo: ${LOJA.entrega.toLowerCase().replace("goiânia", "Goiânia")}, a partir do pagamento` : ""}` : "Vou retirar"].join("\n") + textoPix(total(), "SACOLA"));
+  e.target.href = zap(["Oi! Quero pedir:", "", ...sacola.map(i => { const p = achar(i.id); return `• ${i.q}x *${p.nome}* (${cod(p)}), nº ${i.n}: ${brl(p.v * i.q)}`; }), "", ...(desconto() ? [`Desconto por levar ${pares()} pares: -${brl(desconto())}`] : []), `*Total: ${brl(total())}*${ent ? gratis() ? " (entrega grátis em Goiânia)" : " + frete" : ""}`, `Nome: ${cliente.nome.trim()}`, ent ? `Entrega: ${cliente.local.trim()}${LOJA.entrega ? `\nPrazo: ${LOJA.entrega.toLowerCase().replace("goiânia", "Goiânia")}, a partir do pagamento` : ""}` : "Vou retirar"].join("\n") + textoPix(total(), "SACOLA"));
 };
 $("#abreSac").onclick = () => { verSacola(); $("#sacola").showModal(); };
 
@@ -482,5 +487,6 @@ lista(); centraliza();
 const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);
 </script>
 <script src="grupo.js"></script>
+<script src="ia.js"></script>
 </body>
 </html>
