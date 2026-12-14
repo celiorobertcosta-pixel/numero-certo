@@ -550,7 +550,7 @@ function textoPed(){
     ...(noAr() ? [LINHA, `*Foto:* ${linkTenis(ps[0])}`] : []),
     ...(noAr() && !g && en.v !== null && pix(1, "X") ? ["", "*Pagar com Pix*, depois que a loja confirmar:", link(`?pg=${Math.round(totalPed() * 100)}&r=${refPed()}`)] : [])].join("\n");
 }
-const refPed = () => daSacola ? "SACOLA" : cod(achar(itens[0].id)) + "N" + itens[0].n;
+const refPed = () => numPed.replace("-", "");   // o Pix sai com o número do pedido
 function pedir(lista, sac){
   if (itens !== lista || !numPed) { const h = new Date(); numPed = [h.getDate(), h.getMonth() + 1].map(x => String(x).padStart(2, "0")).join("") + "-" + [...crypto.getRandomValues(new Uint8Array(3))].map(x => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x % 31]).join(""); }
   itens = lista; daSacola = !!sac; const c = contaPed(), d = $("#ped");
