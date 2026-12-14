@@ -33,7 +33,9 @@ const regrasTexto = ({loja: l, respostas}) => [l.desconto?.porPar > 0 && l.desco
 
 export async function catalogo(request, env){
   const r = await env.ASSETS.fetch(new URL("/produtos.js", request.url)), t = await r.text(), g = t.match(/window\.REGRAS\s*=\s*(\{.*\});/), m = t.match(/PRODUTOS_LOJA\s*=\s*(\[[\s\S]*?\]|null);\s*\n?window\.GRUPOS/);
-  return {prods: m ? JSON.parse(m[1]) : null, regras: g ? JSON.parse(g[1]) : PADRAO};
+  const prods = m ? JSON.parse(m[1]) : null, regras = g ? JSON.parse(g[1]) : structuredClone(PADRAO);
+  if (prods?.some(p => p.fab)) Object.assign(regras.loja, {entrega: "Sai direto da fábrica", entregaRegra: "A loja confirma o prazo e o frete no WhatsApp, antes de pagar. Não prometa data."});
+  return {prods, regras};
 }
 
 export async function onRequestPost({request, env}){
