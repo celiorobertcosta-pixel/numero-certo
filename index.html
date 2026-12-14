@@ -136,6 +136,8 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .tam button:disabled{border-color:var(--fio);color:#8d8d97;text-decoration:line-through;cursor:not-allowed}
 .acoes{display:grid;gap:9px;margin-top:22px}
 .info .acoes.solta{position:static;margin:9px 0 0;padding:0}
+.chama .prazo{margin:-12px 0 24px;font-weight:760;color:#fff}
+.pz{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--cinza)}.pz b{color:#fff}
 .npix{font-size:14px;line-height:1.35;color:var(--cinza);margin:0;text-align:center}
 .fale{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.fale .bt{color:#fff}
 .acoes .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -204,7 +206,7 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
   <div class="wrap">
     <div class="poste" aria-hidden="true"><b>Pisa</b><i></i></div>
     <button class="heroi" id="heroi" aria-label="Ver tênis em destaque"></button>
-    <div class="chama"><h1>Qual é o seu número?</h1><p>Escolha na faixa vermelha. Gostou, toca na foto e pede.</p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
+    <div class="chama"><h1>Qual é o seu número?</h1><p>Escolha na faixa vermelha. Gostou, toca na foto e pede.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
   </div>
 </section>
 <section class="regua" aria-label="Escolha seu número"><div class="wrap">
@@ -232,6 +234,8 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 const LOJA = {
+  entrega: "Entrega em Goiânia em até 24 horas",   // vazio = não mostra prazo
+  entregaRegra: "O prazo conta a partir do pagamento. Outras cidades, a combinar.",
   whatsapp: "5562982196505",   // ex.: "5562999999999". Vazio = o WhatsApp pergunta para quem enviar
   pix: { chave: "31451128000103", nome: "NUMERO CERTO", cidade: "GOIANIA" }  // celular com +55, CPF/CNPJ só números. Vazio = pedido vai sem Pix
 };
@@ -370,7 +374,7 @@ function ficha(foco){
   $("#prod").innerHTML = `<div class="ficha"><div class="gal"><img class="g" src="${foto(p.fotos[f], 1000, 1050)}" alt="Tênis ${p.nome}">
     ${p.fotos.length > 1 ? `<div class="minis">${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${foto(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
     <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
-    <div class="valor num">${brl(p.v)}</div><div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
+    <div class="valor num">${brl(p.v)}</div>${LOJA.entrega ? `<p class="pz"><b>${LOJA.entrega}.</b> ${LOJA.entregaRegra}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
     <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>
     <div class="acoes">${n ? `<a class="bt v" data-k="zap" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>` : `<button class="bt v" disabled>Escolha o número para pedir</button>`}
     <div class="duo"><button class="bt o" data-k="add" ${n ? "" : "disabled"}>Pôr na sacola</button><button class="bt o" data-k="link">Copiar link</button></div></div>${n && temPix() ? `<div class="acoes solta">${botaoPix(p.v)}</div>` : ""}</div></div>
@@ -396,7 +400,7 @@ function verSacola(foco){
   $("#sacola").innerHTML = cab + `<div class="rola">${sacola.map((i, x) => { const p = achar(i.id); return `<div class="li"><img src="${foto(p.fotos[0], 160, 160)}" alt=""><div><b>${p.nome}</b><small>${cod(p)}, número ${i.n}</small><div class="qtd num"><button data-s="${x}-" aria-label="${i.q === 1 ? "Remover" : "Menos um"} ${p.nome}">−</button><span>${i.q}</span><button data-s="${x}+" aria-label="Mais um ${p.nome}">+</button></div></div><b class="num">${brl(p.v * i.q)}</b></div>`; }).join("")}
     <label class="campo">Seu nome<input id="cNome" autocomplete="name"></label>
     <label class="campo">Como quer receber<select id="cEnt"><option>Entrega</option><option>Retirada</option></select></label>
-    <label class="campo" id="cLL">Bairro e cidade<input id="cLocal"></label></div>
+    <label class="campo" id="cLL">Bairro e cidade<input id="cLocal"></label>${LOJA.entrega ? `<p class="pz"><b>${LOJA.entrega}.</b> ${LOJA.entregaRegra}</p>` : ""}</div>
     <div class="pe"><div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div><div class="erro" id="erro" role="alert"></div><a class="bt v" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>${botaoPix(total(), " O frete é combinado à parte.")}</div>`;
   $("#cNome").value = cliente.nome; $("#cEnt").value = cliente.entrega; $("#cLocal").value = cliente.local;
   const m = () => $("#cLL").style.display = cliente.entrega === "Entrega" ? "" : "none"; m();
@@ -410,10 +414,11 @@ $("#sacola").onclick = e => {
   if (e.target.id !== "enviar") return;
   const ent = cliente.entrega === "Entrega", er = !cliente.nome.trim() ? ["#cNome", "Escreva seu nome para pedir."] : ent && !cliente.local.trim() ? ["#cLocal", "Escreva o bairro e a cidade da entrega."] : null;
   $("#erro").textContent = er ? er[1] : ""; if (er) { e.preventDefault(); return $(er[0]).focus(); }
-  e.target.href = zap(["Oi! Quero pedir:", "", ...sacola.map(i => { const p = achar(i.id); return `• ${i.q}x *${p.nome}* (${cod(p)}), nº ${i.n}: ${brl(p.v * i.q)}`; }), "", `*Total: ${brl(total())}*${ent ? " + frete" : ""}`, `Nome: ${cliente.nome.trim()}`, ent ? `Entrega: ${cliente.local.trim()}` : "Vou retirar"].join("\n") + textoPix(total(), "SACOLA"));
+  e.target.href = zap(["Oi! Quero pedir:", "", ...sacola.map(i => { const p = achar(i.id); return `• ${i.q}x *${p.nome}* (${cod(p)}), nº ${i.n}: ${brl(p.v * i.q)}`; }), "", `*Total: ${brl(total())}*${ent ? " + frete" : ""}`, `Nome: ${cliente.nome.trim()}`, ent ? `Entrega: ${cliente.local.trim()}${LOJA.entrega ? `\nPrazo: ${LOJA.entrega.toLowerCase().replace("goiânia", "Goiânia")}, a partir do pagamento` : ""}` : "Vou retirar"].join("\n") + textoPix(total(), "SACOLA"));
 };
 $("#abreSac").onclick = () => { verSacola(); $("#sacola").showModal(); };
 
+document.querySelectorAll("[data-prazo]").forEach(x => LOJA.entrega ? x.textContent = LOJA.entrega : x.remove());
 $("#falar").href = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Oi! Vim pela loja Número Certo.")}`;
 $("#chavePix").onclick = () => copiar(LOJA.pix.chave, "Chave Pix copiada (CNPJ)");
 
