@@ -125,6 +125,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .info h2,#med h2,#sacola h2{font-size:30px;font-weight:880;font-stretch:112%;letter-spacing:-.02em}
 .x{width:44px;height:44px;border-radius:50%;background:var(--fio);font-size:22px;line-height:1;flex:none}.x:hover{background:#4a4a52}
 .info .tipo{color:var(--cinza);margin-top:6px}
+.mn{margin-top:12px;font-weight:700}.tm{margin-top:12px;border:1px solid #74747e;border-radius:12px;padding:0 14px}.tm summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700}.tm summary::after{content:"+";font-size:22px}.tm[open] summary::after{content:"−"}.tm summary::-webkit-details-marker{display:none}.tm .campo{margin-top:4px}.tm .mr{min-height:24px;margin:10px 0;font-weight:700}.tm ul{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}.tm li{background:#26262b;border-radius:8px;padding:7px 10px;font-size:14px;color:#e2e2e8}.tm li b{display:block;font-size:17px;color:#fff}
 .info .valor{font-size:32px;font-weight:860;margin-top:12px}
 .rot{font-weight:720;margin:18px 0 8px}
 .tam{display:flex;flex-wrap:wrap;gap:6px}
@@ -286,6 +287,13 @@ const valido = n => Number.isInteger(n) && n >= 18 && n <= 49;
 const FABRICA = {entrega: "Sai direto da fábrica", entregaRegra: "A loja confirma o prazo e o frete no WhatsApp, antes de você pagar."};
 if (PRODUTOS.every(p => p.fab)) Object.assign(LOJA, FABRICA);
 const prazo = ps => ps.some(p => p.fab) ? FABRICA : LOJA;
+/* medida do próprio modelo, quando a fábrica mandou a tabela */
+const cmBr = c => String(c).replace(".", ",") + " cm", lerCm = v => parseFloat(String(v).replace(",", "."));
+const numDoModelo = (p, cm) => { const c = Math.min(...p.med.filter(x => x[1] >= cm - .01).map(x => x[1])); return cm >= p.med[0][1] - 1.5 && isFinite(c) ? p.med.filter(x => x[1] === c).map(x => x[0]) : []; };
+const dizCm = (p, v) => { const cm = lerCm(v); if (!(cm > 9)) return ""; const a = numDoModelo(p, cm); return a.length ? `Neste modelo, seu número é ${a.length > 1 ? a.slice(0, -1).join(", ") + " ou " + a.at(-1) : "o " + a[0]}.` : "Este modelo não tem número para essa medida."; };
+const medidasDe = (p, n) => { if (!p.med) return ""; const m = n && p.med.find(x => x[0] === n);
+  return `${m ? `<p class="mn">O ${n} deste modelo é para pé de até ${cmBr(m[1])}.</p>` : ""}<details class="tm"${window.cmPe ? " open" : ""}><summary>Tabela de medidas deste modelo</summary><label class="campo">Comprimento do seu pé (cm)<input data-cm type="text" inputmode="decimal" placeholder="Ex.: 25,5" value="${window.cmPe ? String(window.cmPe).replace(".", ",") : ""}"></label><p class="mr" aria-live="polite">${dizCm(p, window.cmPe)}</p><ul class="num">${p.med.map(x => `<li><b>${x[0]}</b>${cmBr(x[1])}</li>`).join("")}</ul></details>`; };
+document.addEventListener("input", e => { if (!e.target.matches("[data-cm]")) return; const c = lerCm(e.target.value); window.cmPe = c > 9 && c < 35 ? c : null; e.target.closest(".tm").querySelector(".mr").textContent = dizCm(at.p, e.target.value); });
 const numDe = cm => Math.round((cm + 1.5) * 1.5 - 2);
 const limpa = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3Z"/></svg>';
@@ -349,7 +357,7 @@ $("#trilho").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { c
 let atuais = [];
 const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${mini(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}" style="aspect-ratio:1/${p.alt}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
   <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
-  <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><b class="num">${brl(p.v)}</b><button class="quero" data-ver>Quero este</button></div></div></article>`;
+  <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><div><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div><button class="quero" data-ver>Quero este</button></div></div></article>`;
 let colunas = 0;
 const quantas = () => innerWidth < 700 ? 2 : innerWidth < 1050 ? 3 : innerWidth < 1400 ? 4 : 5;
 function monta(){
@@ -427,8 +435,8 @@ function ficha(foco){
   $("#prod").innerHTML = `<div class="ficha"><div class="gal"><img class="g" src="${foto(p.fotos[f], 1000, 1050)}" alt="Tênis ${p.nome}">
     ${p.fotos.length > 1 || p.video ? `<div class="minis">${p.video ? `<button class="mv" data-k="video" aria-label="Ver vídeo">${PLAY}</button>` : ""}${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${mini(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
     <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
-    <div class="valor num">${brl(p.v)}</div>${p.desc ? `<p class="pz" style="color:#e2e2e8">${p.desc}</p>` : ""}${LOJA.entrega ? `<p class="pz"><b>${prazo([p]).entrega}.</b> ${prazo([p]).entregaRegra}${LOJA.gratis ? ` <b>Entrega grátis em Goiânia a partir de ${LOJA.gratis} pares.</b>` : ""}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
-    <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>
+    <div class="valor num">${brl(p.v)}</div>${window.fichaGrupo?.(p) || ""}${p.desc ? `<p class="pz" style="color:#e2e2e8">${p.desc}</p>` : ""}${LOJA.entrega ? `<p class="pz"><b>${prazo([p]).entrega}.</b> ${prazo([p]).entregaRegra}${LOJA.gratis ? ` <b>Entrega grátis em Goiânia a partir de ${LOJA.gratis} pares.</b>` : ""}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
+    <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>${medidasDe(p, n)}
     <div class="acoes">${n ? `<a class="bt v" data-k="zap" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>` : `<button class="bt v" disabled>Escolha o número para pedir</button>`}
     <div class="duo"><button class="bt o" data-k="add" ${n ? "" : "disabled"}>Pôr na sacola</button><button class="bt o" data-k="link">Copiar link</button></div></div>${n && temPix() ? `<div class="acoes solta">${botaoPix(p.v)}</div>` : ""}</div></div>
     <div class="mais"><h3>Mais como este</h3><div>${parec.map(x => `<button data-k="p${x.id}"><img src="${mini(x.fotos[0], 300, 300)}" alt="">${x.nome}<br><span class="num">${brl(x.v)}</span></button>`).join("")}</div></div>`;
@@ -483,7 +491,7 @@ $("#chavePix").onclick = () => copiar(LOJA.pix.chave, "Chave Pix copiada (CNPJ)"
 /* medida do pé */
 let medido = null;
 $("#abreMed").onclick = () => $("#med").showModal();
-$("#cmIn").oninput = e => { const n = numDe(parseFloat(e.target.value.replace(",", "."))); medido = valido(n) ? n : null;
+$("#cmIn").oninput = e => { const n = numDe(parseFloat(e.target.value.replace(",", "."))); medido = valido(n) ? n : null; window.cmPe = medido ? lerCm(e.target.value) : null;
   $("#medR").textContent = !e.target.value ? "" : medido ? `Seu número deve ser o ${n}.` : "Confira a medida: use valores entre 12 e 32,5 cm."; $("#usaMed").disabled = !medido; };
 $("#usaMed").onclick = () => { $("#med").close(); escolher(medido, true); centraliza(); };
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fecha]")) d.close(); }));

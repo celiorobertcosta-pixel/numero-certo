@@ -51,6 +51,8 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
   const R = window.REGRAS?.respostas || [], regra = re => R.find(x => re.test(limpa(x.a)))?.r, ds = LOJA.desconto || {};
   const loja = (a, re, zap) => { const r = regra(re); return r ? {texto: r} : {texto: `Essa resposta eu prefiro que venha da loja, para não te dizer nada errado sobre ${a}.`, zap: `Oi! Tenho uma dúvida sobre ${a}.`, zapTexto: "Perguntar à loja", sabe: false}; };
   const FALAS = [
+    [/\b(grupo|grupos|anfitri\w*|convid\w*|juntar (os )?amigos)\b/, () => window.sobreGrupo ? {texto: sobreGrupo, chips: ["Ver tênis para mim"]} : {texto: `Hoje a loja não tem compra em grupo.${ds.porPar ? ` Mas levando ${ds.apartir} pares ou mais, cada um sai ${brl(ds.porPar)} mais barato.` : ""}`}],
+    [/\bdesconto\b/, () => ({texto: "Dentro do grupo os preços já aparecem com o desconto, mesmo levando um par só."}), () => window.emGrupo?.()],
     [/\b(confianca|confiavel|golpe|seguro|segura|seguranca|verdade)\b/, () => ({texto: regra(/confianca|seguranca/) || "Boa pergunta. Aqui você fala com a loja no WhatsApp antes, só paga depois que ela confirmar o seu par e tem 7 dias após receber para desistir.", zap: "Oi! Vim pelo site e quero conhecer a loja antes de comprar.", zapTexto: "Falar com a loja"})],
     [/desconto.*\b(um|1)\b( so| unico)? par\b|\b(um|1)\b( so| unico)? par\b.*desconto/, () => ({texto: `Para um par só, o preço é o da foto.${ds.porPar ? ` Levando ${ds.apartir}, cada um sai ${brl(ds.porPar)} mais barato. Dá para juntar com o de alguém da família.` : ""}`})],
     [/\b(atacado|revend\w*|lojista)\b/, () => loja("atacado", /atacado/)],
@@ -67,7 +69,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
   ];
   function entende(t){
     const s = limpa(t), o = {}; let r = s;
-    const cm = r.match(/(\d{2}(?:[.,]\d)?)\s*(cm|centimetro)/); if (cm) { const k = numDe(parseFloat(cm[1].replace(",", "."))); if (valido(k)) { o.n = k; o.cm = cm[1]; } r = r.replace(cm[0], " "); }
+    const cm = r.match(/(\d{2}(?:[.,]\d)?)\s*(cm|centimetro)/); if (cm) { const k = numDe(parseFloat(cm[1].replace(",", "."))); if (valido(k)) { o.n = k; o.cm = cm[1]; window.cmPe = parseFloat(cm[1].replace(",", ".")); } r = r.replace(cm[0], " "); }
     r = r.replace(/\b\d{1,2}\s*(anos?|aninhos?|mes(es)?|h(oras?)?|pares|dias?|km|minutos?)\b/g, " ");
     const din = r.match(/(?:r\$\s*|ate\s*(?:uns\s*)?(?:r\$\s*)?|maximo\s*(?:de\s*)?|por\s*|tenho\s*|menos de\s*)(\d{2,4})(?:[.,]\d{2})?(?!\d)/) || r.match(/\b(\d{2,4})(?:[.,]\d{2})?\s*(?:reais|real|conto|pila)/);
     if (din && (Number(din[1]) > 49 || /r\$|reais|real|conto/.test(din[0]))) { o.max = Number(din[1]); r = r.replace(din[0], " "); }
@@ -100,7 +102,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
     if (achou) return {texto: mem.n ? (tem(achou, mem.n) ? `O ${achou.nome} tem no ${mem.n}. A loja confirma o par antes de você pagar.` : (mem.n >= achou.num[0] && mem.n <= achou.num[1] ? `O ${achou.nome} está esgotado no ${mem.n}. Posso mostrar parecidos no seu número.` : `O ${achou.nome} não vem no ${mem.n}. Ele vai do ${achou.num[0]} ao ${achou.num[1]}.`)) : `Este é o ${achou.nome}. Que número você usa?`, produtos: [achou], chips: mem.n ? ["Ver outros parecidos"] : ["37", "39", "41"]};
     const sig = o.s.match(/[a-z0-9]{5,}/g) || [], outra = !FALAS.some(([r]) => r.test(o.s)) && R.find(x => { const q = limpa(x.a).match(/[a-z0-9]{5,}/g) || []; return q.length && q.filter(k => sig.includes(k)).length >= Math.min(2, q.length); });
     if (outra) return {texto: outra.r, chips: ["Ver tênis para mim"]};
-    const pediu = o.n || o.max || o.tipo || o.ordem || o.outros || o.presente || o.livre, fl = FALAS.find(([r]) => r.test(o.s));
+    const pediu = o.n || o.max || o.tipo || o.ordem || o.outros || o.presente || o.livre, fl = FALAS.find(([r, , se]) => r.test(o.s) && (!se || se()));
     if (fl) { const a = fl[1](); if (!(a.segue && pediu)) return {chips: ["Ver tênis para mim"], ...a}; o.antes = a.texto.split(". ")[0] + "."; }
     const ver = /\b(ver|mostr\w*|quero|tem|sugest\w*|indica\w*|recomenda\w*|tenis|sapato)\b/.test(o.s);
     if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(o.s) && !pediu) return {texto: "Oi! Me conta: que número você usa e para que é o tênis?", chips: ["É para trabalhar", "É presente", "É para criança"]};
