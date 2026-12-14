@@ -84,6 +84,7 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 .tipos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;max-width:100%}
 .tipos button{min-height:46px;padding:0 17px;border-radius:8px;background:var(--carvao);font-weight:650;white-space:nowrap}
 .tipos button:hover{background:var(--fio)}
+.tipos button.cole{background:var(--verm);color:#fff}
 .tipos button[aria-pressed=true]{background:#fff;color:#000}
 .filtros input,.filtros select,.campo input,.campo select{height:46px;border:1.5px solid #74747e;border-radius:8px;background:var(--carvao);padding:0 14px;font-size:16px}
 .filtros input{flex:1 1 200px;min-width:0;align-self:center}.filtros select{align-self:center}
@@ -285,8 +286,10 @@ const tem = (p, n) => n >= p.num[0] && n <= p.num[1] && !p.falta.includes(n);
 const valido = n => Number.isInteger(n) && n >= 18 && n <= 49;
 /* tênis que sai da fábrica não tem o prazo de Goiânia */
 const FABRICA = {entrega: "Sai direto da fábrica", entregaRegra: "A loja confirma o prazo e o frete no WhatsApp, antes de você pagar."};
+const PRONTA = {entrega: LOJA.entrega, entregaRegra: LOJA.entregaRegra};
 if (PRODUTOS.every(p => p.fab)) Object.assign(LOJA, FABRICA);
-const prazo = ps => ps.some(p => p.fab) ? FABRICA : LOJA;
+else if (PRODUTOS.some(p => p.fab)) Object.assign(LOJA, {entrega: "O prazo aparece na página de cada tênis", entregaRegra: "Uns saem de Goiânia e outros direto da fábrica."});
+const prazo = ps => ps.some(p => p.fab) ? FABRICA : PRONTA;
 /* medida do próprio modelo, quando a fábrica mandou a tabela */
 const cmBr = c => String(c).replace(".", ",") + " cm", lerCm = v => parseFloat(String(v).replace(",", "."));
 const numDoModelo = (p, cm) => { const c = Math.min(...p.med.filter(x => x[1] >= cm - .01).map(x => x[1])); return cm >= p.med[0][1] - 1.5 && isFinite(c) ? p.med.filter(x => x[1] === c).map(x => x[0]) : []; };
@@ -369,12 +372,12 @@ function monta(){
 function lista(){
   document.querySelectorAll("#trilho button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === numero));
   const base = PRODUTOS.filter(p => soGuard ? guard.includes(p.id) : !numero || tem(p, numero));
-  const tipos = [...new Set(base.map(p => p.tipo))]; if (!tipos.includes(tipo)) tipo = "";
-  $("#tipos").innerHTML = ["", ...tipos].map(t => `<button data-t="${t}" aria-pressed="${t === tipo}">${t || "Todos"}</button>`).join("");
+  const cols = [...new Set(base.map(p => p.col).filter(Boolean))].map(c => "c:" + c), tipos = [...cols, ...new Set(base.map(p => p.tipo))]; if (!tipos.includes(tipo)) tipo = "";
+  $("#tipos").innerHTML = ["", ...tipos].map(t => `<button data-t="${t}" aria-pressed="${t === tipo}"${t.startsWith("c:") ? ' class="cole"' : ""}>${t.replace("c:", "") || "Todos"}</button>`).join("");
   const q = limpa($("#busca").value.trim()), o = $("#ordem").value;
-  atuais = base.filter(p => (!tipo || p.tipo === tipo) && (!q || limpa(`${p.nome} ${cod(p)} ${p.tipo}`).includes(q)));
+  atuais = base.filter(p => (!tipo || p.tipo === tipo || "c:" + p.col === tipo) && (!q || limpa(`${p.nome} ${cod(p)} ${p.tipo} ${p.col || ""}`).includes(q)));
   if (o) atuais = [...atuais].sort((a, b) => o === "menor" ? a.v - b.v : b.v - a.v);
-  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : "Todos os tênis";
+  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : tipo.startsWith("c:") ? tipo.slice(2) : "Todos os tênis";
   $("#conta").textContent = `${atuais.length} ${atuais.length === 1 ? "modelo" : "modelos"}`;
   $("#copiaLink").textContent = `Copiar link do ${numero}`; $("#copiaLink").style.display = numero && !soGuard ? "" : "none";
   monta(); contas(); vigia();
@@ -434,7 +437,7 @@ function ficha(foco){
   const {p, f, n} = at, parec = PRODUTOS.filter(x => x !== p && (!n || tem(x, n))).sort((a, b) => (b.tipo === p.tipo) - (a.tipo === p.tipo) || Math.abs(a.v - p.v) - Math.abs(b.v - p.v)).slice(0, 4);
   $("#prod").innerHTML = `<div class="ficha"><div class="gal"><img class="g" src="${foto(p.fotos[f], 1000, 1050)}" alt="Tênis ${p.nome}">
     ${p.fotos.length > 1 || p.video ? `<div class="minis">${p.video ? `<button class="mv" data-k="video" aria-label="Ver vídeo">${PLAY}</button>` : ""}${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${mini(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
-    <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
+    <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.col ? p.col + ", " : ""}${p.col ? p.tipo.toLowerCase() : p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
     <div class="valor num">${brl(p.v)}</div>${window.fichaGrupo?.(p) || ""}${p.desc ? `<p class="pz" style="color:#e2e2e8">${p.desc}</p>` : ""}${LOJA.entrega ? `<p class="pz"><b>${prazo([p]).entrega}.</b> ${prazo([p]).entregaRegra}${LOJA.gratis ? ` <b>Entrega grátis em Goiânia a partir de ${LOJA.gratis} pares.</b>` : ""}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
     <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>${medidasDe(p, n)}
     <div class="acoes">${n ? `<a class="bt v" data-k="zap" href="https://wa.me/" target="_blank" rel="noopener">Pedir no WhatsApp</a>` : `<button class="bt v" disabled>Escolha o número para pedir</button>`}
@@ -498,6 +501,9 @@ document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e =
 
 if (window.PRODUTOS_LOJA) $("#demo").remove();
 lista(); centraliza();
+/* link direto de uma coleção: ?c=modelos-especiais */
+const fatia = s => limpa(s).replace(/[^a-z0-9]+/g, "-"), cUrl = par.get("c") && PRODUTOS.find(p => p.col && fatia(p.col) === fatia(par.get("c")));
+if (cUrl) { tipo = "c:" + cUrl.col; lista(); $("#catalogo").scrollIntoView(); }
 const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);
 </script>
 <script src="grupo.js"></script>
