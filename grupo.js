@@ -24,15 +24,16 @@ const GRUPO = {
   PRODUTOS.forEach(p => { p.cheio = p.v; p.g = p.g > 0 && p.g < p.v ? p.g : p.v; });
   const ate = Math.max(...PRODUTOS.map(p => Math.floor((1 - p.g / p.cheio) * 100 + .3))), rs = `até ${ate}%`, cedo = g => { const d = new Date(g.ate + "T23:59:59"); d.setDate(d.getDate() - (GRUPO.dias - GRUPO.rapido)); return d; };
   const diaD = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
-  window.sobreGrupo = `Na compra em grupo, cada par sai ${rs} mais barato, mesmo levando um só. O preço de grupo aparece em cada tênis. Precisa juntar ${GRUPO.pares} pares em até ${GRUPO.dias} dias, de qualquer modelo e número. Quem cria o grupo ganha ${GRUPO.premioRapido} se fechar em ${GRUPO.rapido} dias, ou ${GRUPO.premio} se fechar até o dia ${GRUPO.dias}.`;
+  window.sobreGrupo = `Na compra em grupo, cada par sai ${rs} mais barato, mesmo levando um só. O preço de grupo aparece em cada tênis. Precisa juntar ${GRUPO.pares} pares em até ${GRUPO.dias} dias, de qualquer modelo e número. Quem cria o grupo ganha ${GRUPO.premioRapido} se fechar em ${GRUPO.rapido} dias, ou ${GRUPO.premio} se fechar até o dia ${GRUPO.dias}. A entrega é em um endereço só, o de quem criou, e em Goiânia é grátis.`;
   const aberto = () => g && fim(g) >= Date.now();
   const convite = () => { const u = new URL(location.href.split(/[?#]/)[0]); u.search = new URLSearchParams({gr: g.id, de: g.nome, ate: g.ate, ...(teste ? {grupo: 1} : {})}); return u.href; };
   const falta = () => { const d = Math.floor((fim(g) - Date.now()) / 864e5); return d < 1 ? "Último dia" : d === 1 ? "Falta 1 dia" : `Faltam ${d} dias`; };
   const waLoja = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
-  const waConvite = () => "https://wa.me/?text=" + encodeURIComponent(`Montei um grupo para comprar tênis junto na Número Certo.\nPrecisamos fechar ${GRUPO.pares} pares até ${dia(g)}. Vale qualquer modelo e qualquer número, com ${rs} de desconto em cada par.\n\nEntre por aqui e escolha o seu:\n${convite()}`);
+  const waConvite = () => "https://wa.me/?text=" + encodeURIComponent(`Montei um grupo para comprar tênis junto na Número Certo.\nPrecisamos fechar ${GRUPO.pares} pares até ${dia(g)}. Vale qualquer modelo e qualquer número, com ${rs} de desconto em cada par. A entrega vem toda para mim.\n\nEntre por aqui e escolha o seu:\n${convite()}`);
 
   /* todo pedido feito dentro do grupo leva o código, e o Pix só vai quando o grupo fechar */
   window.emGrupo = () => !!aberto();
+  window.donoGrupo = () => !!(aberto() && g.meu);
   window.notaGrupo = t => aberto() ? t.split("\n\nPix copia e cola")[0] + `\n\nGrupo: ${g.id} (${g.nome}), até ${dia(g)}\nPreço de grupo: vale quando fechar ${GRUPO.pares} pares. Pago só depois disso.` : t;
 
   document.head.append(el("style", 0, `
@@ -76,13 +77,13 @@ const GRUPO = {
     const w = el("div", "wrap"), tx = el("div"), bs = el("div", "bts"), p = el("p");
     if (!g) {
       tx.append(el("h2", 0, `Junte ${GRUPO.pares} pares com os amigos`), p);
-      p.textContent = `Você cria o grupo e manda o link. Cada par sai ${rs} mais barato, de qualquer modelo e número. O preço de grupo já aparece em cada tênis, e só se paga depois que fechar.`;
+      p.textContent = `Você cria o grupo e manda o link. Cada par sai ${rs} mais barato, de qualquer modelo e número. O preço de grupo já aparece em cada tênis, e só se paga depois que fechar. A entrega vai toda para o seu endereço, grátis em Goiânia.`;
       tx.append(ganho());
       bs.append(bt("v", "Criar meu grupo", criar));
     } else {
       const q = Number((window.GRUPOS || {})[g.id]) || 0, ok = q >= GRUPO.pares;
       tx.append(el("h2", 0, g.meu ? "Seu grupo" : `Grupo de ${g.nome}`), p);
-      if (ok) p.append(el("b", 0, `Grupo fechado com ${q} pares. `), "A loja vai chamar cada um no WhatsApp para pagar e combinar a entrega.");
+      if (ok) p.append(el("b", 0, `Grupo fechado com ${q} pares. `), "A loja vai chamar cada um no WhatsApp para pagar. Os pares vão todos para quem criou o grupo.");
       else if (!aberto()) p.append(el("b", 0, `O prazo acabou em ${dia(g)}. `), "Você ainda pode pedir sozinho ou criar outro grupo.");
       else p.append(el("b", 0, `${falta()}, até ${dia(g)}. `), `Os preços abaixo já são os do grupo, com ${rs} a menos. `, q ? `${q} de ${GRUPO.pares} pares confirmados pela loja. Escolha o seu abaixo.` : `O grupo precisa de ${GRUPO.pares} pares. Escolha o seu abaixo: a loja confirma no WhatsApp e atualiza a contagem.`);
       if (!ok && aberto()) tx.append(g.meu ? ganho(g) : el("p", "nt", "Quem criou o grupo ganha um prêmio da loja se ele fechar."));
@@ -109,7 +110,7 @@ const GRUPO = {
       g = {id: sigla + "-" + [...r].map(x => a[x % a.length]).join(""), nome, meu: true, ate: [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-")};
       grava("nc2_grupo", g); faixa(); chamar(true);
     };
-    dlg.replaceChildren(cab("Criar grupo de compra"), el("p", 0, `Você terá ${GRUPO.dias} dias para juntar ${GRUPO.pares} pares. O seu também conta.`), ganho(), f);
+    dlg.replaceChildren(cab("Criar grupo de compra"), el("p", 0, `Você terá ${GRUPO.dias} dias para juntar ${GRUPO.pares} pares. O seu também conta. Todos os pares chegam no seu endereço, e você entrega a cada um.`), ganho(), f);
     if (!dlg.open) dlg.showModal(); i.focus();
   }
   function chamar(novo){

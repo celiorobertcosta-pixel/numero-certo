@@ -34,7 +34,9 @@ const regrasTexto = ({loja: l, respostas}) => [l.desconto?.porPar > 0 && l.desco
 export async function catalogo(request, env){
   const r = await env.ASSETS.fetch(new URL("/produtos.js", request.url)), t = await r.text(), g = t.match(/window\.REGRAS\s*=\s*(\{.*\});/), m = t.match(/PRODUTOS_LOJA\s*=\s*(\[[\s\S]*?\]|null);\s*\n?window\.GRUPOS/);
   const prods = m ? JSON.parse(m[1]) : null, regras = g ? JSON.parse(g[1]) : structuredClone(PADRAO);
-  if (prods?.some(p => p.fab)) Object.assign(regras.loja, {entrega: "Sai direto da fábrica", entregaRegra: "A loja confirma o prazo e o frete no WhatsApp, antes de pagar. Não prometa data."});
+  if (prods?.some(p => p.fab)) Object.assign(regras.loja, regras.loja.fecha
+    ? {entrega: regras.loja.taxa > 0 ? `Entrega em Goiânia por R$ ${regras.loja.taxa}` : "Entrega em Goiânia", entregaRegra: `O pedido da semana fecha toda ${regras.loja.fecha}. A previsão é receber em ${regras.loja.chega} depois do fechamento. A loja confirma no WhatsApp antes de pagar. Outra cidade ou pressa, a loja informa o frete. Não prometa data.`}
+    : {entrega: "Sai direto da fábrica", entregaRegra: "A loja confirma o prazo e o frete no WhatsApp, antes de pagar. Não prometa data."});
   return {prods, regras};
 }
 
