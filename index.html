@@ -139,6 +139,14 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .chama .prazo{margin:-12px 0 24px;font-weight:760;color:#fff}
 .pz{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--cinza)}.pz b{color:#fff}
 .fg{margin:0;padding:10px 14px;border-radius:8px;background:#26262b;font-size:15px;font-weight:700}.fg.ok{background:#0b7a3b;color:#fff}
+.foto{position:relative}.foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;transition:opacity .25s}.foto video.on{opacity:1}
+.play{position:absolute;left:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#000000b3;display:grid;place-items:center}.play svg,.mv svg{width:20px;fill:#fff}.mv{background:var(--verm);display:grid;place-items:center}
+#vid{width:min(100%,calc(100dvh * 9 / 16),480px);height:min(100dvh,854px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:16px;background:#000;color:#fff;overflow:hidden}
+#vid[open]{display:block}#vid::backdrop{background:#000000d9}#vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vt{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:8px}.vt .x{background:#000000b3;font-size:16px}.vt .x:last-child{margin-left:auto;font-size:22px}.vt .som{width:auto;border-radius:22px;padding:0 16px;font-weight:700}
+.vb{position:absolute;inset:auto 0 0;padding:70px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000000d9 45%);display:grid;gap:9px}.vn{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:4px}.vn h2{font-size:28px;font-weight:880;line-height:1.1}.vn b{font-size:24px;font-weight:860;white-space:nowrap}
+.vb .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}.vb .bt.o{background:#00000080;border-color:#fff}
+@media(max-width:600px){#vid{width:100%;height:100dvh;border-radius:0}}
 .npix{font-size:14px;line-height:1.35;color:var(--cinza);margin:0;text-align:center}
 .fale{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.fale .bt{color:#fff}
 .acoes .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -228,6 +236,7 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
   <label class="campo">Comprimento do pé (cm)<input id="cmIn" type="text" inputmode="decimal" placeholder="Ex.: 25,5"></label>
   <p id="medR" style="margin:16px 0;font-size:18px;font-weight:700" aria-live="polite"></p>
   <button class="bt v" id="usaMed" style="width:100%" disabled>Ver tênis nesse número</button></dialog>
+<dialog id="vid" aria-label="Vídeo do tênis"></dialog>
 <dialog id="sacola" aria-label="Sacola"></dialog>
 <div class="aviso" id="aviso" role="status"></div>
 
@@ -246,8 +255,8 @@ const LOJA = {
 /* produtos.js vem das pastas do Drive (Atualizar modelos.bat); sem fotos lá, aparecem estes exemplos */
 const PRODUTOS = window.PRODUTOS_LOJA || [
  {id:1,nome:"Neve",tipo:"Casual",v:189.9,num:[34,44],falta:[36],alt:1.35,fotos:["1608379743498-ac08f6d022ba","1608384177866-0bca0d225435"]},
- {id:2,nome:"Brasa",tipo:"Corrida",v:219.9,num:[34,45],falta:[41],alt:1.15,fotos:["1631087606988-a6be38fccaf6","1631542156377-473540702434"]},
- {id:3,nome:"Areia",tipo:"Casual",v:199.9,num:[34,43],falta:[],alt:.95,fotos:["1603808033192-082d6919d3e1","1603808033587-935942847de4","1603808033176-9d134e6f2c74"]},
+ {id:2,nome:"Brasa",tipo:"Corrida",v:219.9,num:[34,45],falta:[41],alt:1.15,fotos:["1631087606988-a6be38fccaf6","1631542156377-473540702434"],video:"demo/v-brasa.mp4"},
+ {id:3,nome:"Areia",tipo:"Casual",v:199.9,num:[34,43],falta:[],alt:.95,fotos:["1603808033192-082d6919d3e1","1603808033587-935942847de4","1603808033176-9d134e6f2c74"],video:"demo/v-areia.mp4"},
  {id:4,nome:"Impulso",tipo:"Corrida",v:249.9,num:[37,48],falta:[39],alt:1.4,fotos:["1726133812290-1fcc8a0658a4"]},
  {id:5,nome:"Breu",tipo:"Casual",v:179.9,num:[35,46],falta:[],alt:1.45,fotos:["1632497775897-815042a13216"]},
  {id:6,nome:"Quintal",tipo:"Infantil",v:109.9,num:[18,27],falta:[22],alt:1.05,fotos:["1678192568478-9488ee55def6","1678192569393-c7aff066e5bd"]},
@@ -330,7 +339,7 @@ $("#trilho").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { c
 
 /* mosaico */
 let atuais = [];
-const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" data-ver aria-label="Ver ${p.nome}"><img src="${foto(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}" style="aspect-ratio:1/${p.alt}" loading="lazy"></button>
+const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${foto(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}" style="aspect-ratio:1/${p.alt}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
   <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
   <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><b class="num">${brl(p.v)}</b><button class="quero" data-ver>Quero este</button></div></div></article>`;
 let colunas = 0;
@@ -352,7 +361,7 @@ function lista(){
   $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : "Todos os tênis";
   $("#conta").textContent = `${atuais.length} ${atuais.length === 1 ? "modelo" : "modelos"}`;
   $("#copiaLink").textContent = `Copiar link do ${numero}`; $("#copiaLink").style.display = numero && !soGuard ? "" : "none";
-  monta(); contas();
+  monta(); contas(); vigia();
 }
 function contas(){ $("#qGuard").textContent = guard.length || ""; $("#qSac").textContent = sacola.reduce((s, i) => s + i.q, 0) || ""; }
 function alterna(id){ guard = guard.includes(id) ? guard.filter(x => x !== id) : [...guard, id]; grava("nc2_guard", guard); contas();
@@ -360,21 +369,55 @@ function alterna(id){ guard = guard.includes(id) ? guard.filter(x => x !== id) :
 $("#mosaico").onclick = e => {
   if (e.target.id === "limpar") { $("#busca").value = ""; return escolher(null); }
   const c = e.target.closest(".pin"); if (!c) return; const id = Number(c.dataset.id);
+  if (e.target.closest("[data-video]")) return verVideo(achar(id));
   if (e.target.closest("[data-g]")) { alterna(id); if (soGuard) lista(); } else if (e.target.closest("[data-ver]")) abrir(achar(id));
 };
 $("#tipos").onclick = e => { const b = e.target.closest("[data-t]"); if (b) { tipo = b.dataset.t; lista(); } };
 $("#busca").oninput = lista; $("#ordem").onchange = lista;
 $("#verGuard").onclick = () => { soGuard = !soGuard; $("#busca").value = ""; tipo = ""; lista(); $("#catalogo").scrollIntoView(); };
 $("#copiaLink").onclick = () => copiar(link("?n=" + numero), `Link do ${numero} copiado`);
-addEventListener("resize", () => { if (quantas() !== colunas) monta(); });
+addEventListener("resize", () => { if (quantas() !== colunas) { monta(); vigia(); } });
+
+const pedido = (p, n) => zap(`Oi! Quero este tênis:\n\n*${p.nome}* (${cod(p)})\nNúmero: ${n}\nPreço: ${brl(p.v)}${noAr() ? "\nFoto: " + linkTenis(p) : ""}${textoPix(p.v, cod(p) + "N" + n)}`);
+
+/* vídeo de até 15 s: roda mudo no mosaico só enquanto aparece; ao tocar, abre grande com os botões por cima */
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+const semAuto = () => matchMedia("(prefers-reduced-motion:reduce)").matches || navigator.connection?.saveData;
+const olho = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(({target:v, isIntersecting:ve}) => {
+  v.dataset.ve = ve ? 1 : ""; v.onplaying = () => v.classList.add("on"); toca(v);
+}), {threshold:.5}) : null;
+function toca(v){ if (v.dataset.ve && !document.querySelector("dialog[open]") && !semAuto()) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }
+function vigia(){ olho?.disconnect(); document.querySelectorAll("#mosaico video").forEach(v => olho?.observe(v)); }
+const tocaTodos = () => document.querySelectorAll("#mosaico video").forEach(toca);
+new MutationObserver(tocaTodos).observe(document.body, {subtree:true, attributes:true, attributeFilter:["open"]});
+let vp = null;
+function verVideo(p){
+  vp = p; const n = numero && tem(p, numero) ? numero : null, d = $("#vid");
+  d.innerHTML = `<video src="${p.video}" poster="${foto(p.fotos[0])}" autoplay muted loop playsinline aria-label="Vídeo do tênis ${p.nome}"></video>
+    <div class="vt"><button class="x" data-v="pausa" aria-label="Pausar vídeo">❚❚</button>${p.som ? `<button class="x som" data-v="som">Ligar som</button>` : ""}<button class="x" data-fecha aria-label="Fechar">×</button></div>
+    <div class="vb"><div class="vn"><div><h2>${p.nome}</h2><span>${cod(p)}${n ? `, número ${n}` : ""}</span></div><b class="num">${brl(p.v)}</b></div>
+    ${n ? `<a class="bt v" data-v="zap" href="${pedido(p, n)}" target="_blank" rel="noopener">Pedir no WhatsApp</a>` : `<button class="bt v" data-v="ficha">Escolher meu número</button>`}
+    <div class="duo">${n ? `<button class="bt o" data-v="add">Pôr na sacola</button>` : `<button class="bt o" data-v="ficha">Ver fotos</button>`}<button class="bt o" data-v="link">Copiar link</button></div></div>`;
+  if (!d.open) d.showModal(); d.querySelector("video").play().catch(() => {});
+}
+$("#vid").addEventListener("close", () => { $("#vid").innerHTML = ""; });
+$("#vid").onclick = e => {
+  const b = e.target.closest("[data-v]"), v = $("#vid video"); if (!b) return; const k = b.dataset.v, p = vp;
+  if (k === "pausa") { v.paused ? v.play() : v.pause(); b.textContent = v.paused ? "▶" : "❚❚"; b.setAttribute("aria-label", v.paused ? "Tocar vídeo" : "Pausar vídeo"); }
+  if (k === "som") { v.muted = !v.muted; b.textContent = v.muted ? "Ligar som" : "Desligar som"; }
+  if (k === "link") copiar(linkTenis(p), "Link do tênis copiado");
+  if (k === "ficha") { $("#vid").close(); abrir(p); }
+  if (k === "add") { $("#vid").close(); por(p, numero); }
+};
 
 /* ficha do tênis: o pedido sai daqui, sem print */
 let at = null;
+function por(p, n){ const ja = sacola.find(i => i.id === p.id && i.n === n); ja ? ja.q = Math.min(99, ja.q + 1) : sacola.push({id:p.id, n, q:1}); grava("nc2_sac", sacola); contas(); avisar(`${p.nome} ${n} está na sacola`); }
 function abrir(p){ at = {p, f:0, n: numero && tem(p, numero) ? numero : null}; ficha(); if (!$("#prod").open) $("#prod").showModal(); $("#prod").scrollTop = 0; }
 function ficha(foco){
   const {p, f, n} = at, parec = PRODUTOS.filter(x => x !== p && (!n || tem(x, n))).sort((a, b) => (b.tipo === p.tipo) - (a.tipo === p.tipo) || Math.abs(a.v - p.v) - Math.abs(b.v - p.v)).slice(0, 4);
   $("#prod").innerHTML = `<div class="ficha"><div class="gal"><img class="g" src="${foto(p.fotos[f], 1000, 1050)}" alt="Tênis ${p.nome}">
-    ${p.fotos.length > 1 ? `<div class="minis">${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${foto(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
+    ${p.fotos.length > 1 || p.video ? `<div class="minis">${p.video ? `<button class="mv" data-k="video" aria-label="Ver vídeo">${PLAY}</button>` : ""}${p.fotos.map((x, i) => `<button data-k="f${i}" aria-pressed="${i === f}" aria-label="Foto ${i + 1}"><img src="${foto(x, 140, 140)}" alt=""></button>`).join("")}</div>` : ""}</div>
     <div class="info"><div class="l1"><div><h2>${p.nome}</h2><div class="tipo">${p.tipo}, código ${cod(p)}</div></div><button class="x" data-fecha aria-label="Fechar">×</button></div>
     <div class="valor num">${brl(p.v)}</div>${LOJA.entrega ? `<p class="pz"><b>${LOJA.entrega}.</b> ${LOJA.entregaRegra}${LOJA.gratis ? ` <b>Grátis a partir de ${LOJA.gratis} pares.</b>` : ""}</p>` : ""}<div class="rot">${n ? "Número " + n : "Escolha o número"}</div>
     <div class="tam num">${Array.from({length:p.num[1] - p.num[0] + 1}, (_, i) => p.num[0] + i).map(x => `<button data-k="n${x}" aria-pressed="${x === n}" ${tem(p, x) ? "" : `disabled aria-label="${x}, esgotado"`}>${x}</button>`).join("")}</div>
@@ -386,9 +429,10 @@ function ficha(foco){
 $("#prod").onclick = e => {
   if (e.target.closest("[data-pix]")) return copiaPix(at.p.v, cod(at.p) + "N" + at.n);
   const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k, {p, n} = at;
-  if (k === "zap") return void (b.href = zap(`Oi! Quero este tênis:\n\n*${p.nome}* (${cod(p)})\nNúmero: ${n}\nPreço: ${brl(p.v)}${noAr() ? "\nFoto: " + linkTenis(p) : ""}${textoPix(p.v, cod(p) + "N" + n)}`));
+  if (k === "zap") return void (b.href = pedido(p, n));
   if (k === "link") return copiar(linkTenis(p), "Link do tênis copiado");
-  if (k === "add") { const ja = sacola.find(i => i.id === p.id && i.n === n); ja ? ja.q = Math.min(99, ja.q + 1) : sacola.push({id:p.id, n, q:1}); grava("nc2_sac", sacola); contas(); $("#prod").close(); return avisar(`${p.nome} ${n} está na sacola`); }
+  if (k === "add") { $("#prod").close(); return por(p, n); }
+  if (k === "video") { $("#prod").close(); return verVideo(p); }
   if (k[0] === "p") return abrir(achar(Number(k.slice(1))));
   if (k[0] === "f") at.f = Number(k.slice(1)); else at.n = Number(k.slice(1));
   const t = $("#prod").scrollTop; ficha(k); $("#prod").scrollTop = t;
