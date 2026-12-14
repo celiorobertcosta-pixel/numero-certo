@@ -2,7 +2,7 @@
    Quem cria recebe um link com o nome dele. Quem entra pelo link pede normalmente, e o pedido chega com o código do grupo.
    A loja conta os pares no WhatsApp e anota em grupos.txt (ex.: ANA-7K2P 8); "Atualizar modelos.bat" mostra a contagem aqui. */
 const GRUPO = {
-  ligado: false,   // true = aparece para todos. false = só no computador da loja ou com ?grupo=1 no endereço
+  ligado: true,    // true = aparece para todos. false = só no computador da loja ou com ?grupo=1 no endereço
   pares: 12,
   dias: 5,         // prazo total do grupo
   rapido: 3,       // fechou até este dia, o anfitrião ganha o prêmio maior

@@ -10,7 +10,7 @@ const VENDEDORA = {
   if (!VENDEDORA.ligada) return;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   document.head.append(el("style", 0, `
-.iabt{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;min-height:52px;padding:0 20px;border-radius:26px;background:#fff;color:#000;font-weight:780;box-shadow:0 6px 24px #000a}.iabt:hover{background:#ddd}
+.iabt{position:fixed;right:84px;bottom:calc(19px + env(safe-area-inset-bottom));z-index:20;min-height:52px;padding:0 20px;border-radius:26px;background:#fff;color:#000;font-weight:780;box-shadow:0 6px 24px #000a}.iabt:hover{background:#ddd}
 #ia{margin:auto 16px 16px auto;width:min(430px,calc(100% - 32px));height:min(680px,calc(100dvh - 32px));max-height:none;border-radius:18px;background:#141416;overflow:hidden}#ia[open]{display:grid;grid-template-rows:auto 1fr auto}
 .iat{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--verm)}.iat h2{font-size:20px;font-weight:860;font-stretch:112%;line-height:1.15}.iat p{font-size:14px;margin-top:2px}.iat .x{background:var(--verm-esc)}
 .iac{overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
