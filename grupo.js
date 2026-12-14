@@ -26,6 +26,7 @@ const GRUPO = {
   const waConvite = () => "https://wa.me/?text=" + encodeURIComponent(`Montei um grupo para comprar tênis junto na Número Certo.\nPrecisamos fechar ${GRUPO.pares} pares até ${dia(g)}. Vale qualquer modelo e qualquer número, com ${GRUPO.desconto}% a menos.\n\nEntre por aqui e escolha o seu:\n${convite()}`);
 
   /* todo pedido feito dentro do grupo leva o código, e o Pix só vai quando o grupo fechar */
+  window.emGrupo = () => !!aberto();
   window.notaGrupo = t => aberto() ? t.split("\n\nPix copia e cola")[0] + `\n\nGrupo: ${g.id} (${g.nome}), até ${dia(g)}\nPreço do grupo: ${GRUPO.desconto}% a menos. Pago quando o grupo fechar.` : t;
 
   document.head.append(el("style", 0, `
