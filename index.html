@@ -105,6 +105,7 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 .guarda svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2}
 .guarda[aria-pressed=true]{background:var(--verm);color:var(--sobre)}.guarda[aria-pressed=true] svg{fill:currentColor}
 .pin .txt{padding:11px 2px 0}
+.cta .foto{border-radius:16px 16px 0 0}.cta .vm{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;background:var(--carvao);border:1px solid var(--fio);border-top:0;border-radius:0 0 16px 16px;color:#fff;text-decoration:none;font-weight:750;font-size:16px;transition:background .2s}.cta .vm:hover{background:#2b2b30}.cta .vm svg{width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.cta .txt small{display:block;margin-top:2px}
 .pin h3{font-size:17px;font-weight:720}
 .pin small{color:var(--cinza);font-size:14px}
 .pin .linha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
@@ -236,6 +237,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .tema .iam.c{background:var(--c2);color:var(--s2)}
 .tema *{font-stretch:100%!important}.tema #chuva{opacity:.6}.tema .poste b{font-size:clamp(88px,min(10.6vw,18svh),172px);line-height:1;padding:14px 0 12px;margin:0 -12%}
 @media(max-width:819px){.tema .poste b{font-size:102px}}@media(max-width:359px){.tema .poste b{font-size:82px}}@media(max-height:480px) and (orientation:landscape){.tema .poste b{font-size:78px}.tema .poste::after{width:60%;margin-bottom:8px}}
+.tema .cta .foto,.tema .cta .foto img{border-radius:24px 24px 0 0}.tema .cta .vm{border-radius:0 0 24px 24px;background:var(--c2);color:var(--s2);border-color:var(--c2)}.tema .cta .vm:hover{background:var(--c2e)}
 </style>
 <script>/* foto que falha no 4G tenta de novo até 3 vezes */
 addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const n=+(i.dataset.t||0);if(n>2)return;i.dataset.t=n+1;const u=new URL(i.src);u.searchParams.set("r",n+1);setTimeout(()=>{i.src=u.href},700*(n+1))},true)</script>
@@ -395,12 +397,23 @@ let atuais = [];
 const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${mini(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}" style="aspect-ratio:1/${p.alt}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
   <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
   <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><div><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div><button class="quero" data-ver>Quero este</button></div></div></article>`;
+/* cartões com botão: levam para um grupo, canal ou página da loja */
+const CARTOES = window.CARTOES || [], seguro = t => String(t || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const cartao = c => `<article class="pin cta"><a class="foto" href="${seguro(c.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${c.foto}" alt="" style="aspect-ratio:1/${c.alt}" loading="lazy">${c.video ? `<video data-src="${c.video}" muted loop playsinline preload="none" tabindex="-1"></video>` : ""}</a>
+  <a class="vm" href="${seguro(c.link)}" target="_blank" rel="noopener" aria-label="${seguro(c.botao)}: ${seguro(c.titulo)}">${seguro(c.botao)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <div class="txt"><h3>${seguro(c.titulo)}</h3>${c.texto ? `<small>${seguro(c.texto)}</small>` : ""}</div></article>`;
+function comCartoes(){
+  if (soGuard || tipo || $("#busca").value.trim() || !atuais.length) return atuais;
+  const r = [...atuais]; let a = 2, b = 9;
+  CARTOES.forEach(c => { const i = c.pos === "meio" ? b : a; r.splice(Math.min(i, r.length), 0, {...c, cta:1}); if (c.pos === "meio") b += 8; else { a += 5; b++; } });
+  return r;
+}
 let colunas = 0;
 const quantas = () => innerWidth < 700 ? 2 : innerWidth < 1050 ? 3 : innerWidth < 1400 ? 4 : 5;
 function monta(){
   colunas = quantas(); const c = Array.from({length:colunas}, () => ({h:0, x:[]}));
-  atuais.forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += p.alt + .38; });
-  $("#mosaico").innerHTML = atuais.length ? c.map(k => `<div class="col">${k.x.map(pin).join("")}</div>`).join("")
+  comCartoes().forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += p.alt + .38; });
+  $("#mosaico").innerHTML = atuais.length ? c.map(k => `<div class="col">${k.x.map(p => p.cta ? cartao(p) : pin(p)).join("")}</div>`).join("")
     : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum tênis com esses filtros"}</h3><p>${soGuard ? "Toque no coração das fotos que você gostar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
 }
 function lista(){
