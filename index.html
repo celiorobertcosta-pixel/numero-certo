@@ -6,10 +6,10 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Número Certo">
 <meta name="theme-color" content="#0b0b0c">
-<title>Número Certo · Tênis do 18 ao 49</title>
+<title>Número Certo · Tênis do 26 ao 48</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Número Certo · Tênis do 18 ao 49">
+<meta property="og:title" content="Número Certo · Tênis do 26 ao 48">
 <meta property="og:description" content="Escolha seu número, toque na foto e peça pelo WhatsApp.">
 <meta property="og:image" content="https://celiorobertcosta-pixel.github.io/numero-certo/previa-loja.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://celiorobertcosta-pixel.github.io/numero-certo/">
@@ -211,7 +211,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 }
 @media(max-height:480px) and (orientation:landscape){.abre{min-height:330px}.chama{bottom:24px}.chama p{margin:8px 0 12px}h1{font-size:32px}.poste b{font-size:88px}.poste{width:72px}}
 @media(max-width:380px) and (min-width:351px){h1{font-size:29px}}
-@media(max-width:820px) and (max-height:730px){.chama p:not(.prazo){display:none}.chama .prazo{margin-top:10px}.heroi.rec{bottom:240px}}
+@media(max-width:820px) and (max-height:730px){.chama p span,.chama .prazo{display:none}.chama p{margin:8px 0 14px}.heroi.rec{bottom:240px}}
 @media(max-width:820px) and (max-height:480px) and (orientation:landscape){.heroi.rec{left:58%;bottom:0}.chama{right:44%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.chuva span{animation:none;transform:translateY(var(--pa)) rotate(180deg)}}
 </style>
@@ -230,11 +230,11 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
   <div class="wrap">
     <div class="poste" aria-hidden="true"><b>Pisa</b><i></i></div>
     <button class="heroi" id="heroi" aria-label="Ver tênis em destaque"></button>
-    <div class="chama"><h1>Qual é o seu número?</h1><p>Escolha na faixa vermelha. Gostou, toca na foto e pede.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
+    <div class="chama"><h1>Calçou, esqueceu.</h1><p>De tão leve, você nem lembra que está de tênis. <span>Macio no passo, fresco no pé. </span>Do 26 ao 48.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
   </div>
 </section>
 <section class="regua" aria-label="Escolha seu número"><div class="wrap">
-  <h2>Meu número</h2><div class="trilho num" id="trilho"></div><button class="med" id="abreMed">Não sei o meu</button>
+  <h2>Qual é o seu número?</h2><div class="trilho num" id="trilho"></div><button class="med" id="abreMed">Não sei o meu</button>
 </div></section>
 <section class="cat" id="catalogo"><div class="wrap">
   <div class="cab"><div><h2 id="titulo"></h2><p id="conta" aria-live="polite"></p></div><button class="bt o" id="copiaLink"></button></div>
