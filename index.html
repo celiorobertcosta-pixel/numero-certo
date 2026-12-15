@@ -97,7 +97,7 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 ::placeholder{color:var(--cinza);opacity:1}
 .mosaico{display:flex;gap:16px;align-items:flex-start}
 .col{flex:1;min-width:0;display:grid;gap:26px}
-.pin{position:relative}
+.pin{position:relative;min-width:0}.col{grid-template-columns:minmax(0,1fr)}
 .pin .foto{display:block;width:100%;border-radius:16px;overflow:hidden;background:var(--carvao)}
 .pin .foto img{object-fit:cover;transition:transform .45s}
 .pin .foto img.inteira{object-fit:contain;background:#fff}
@@ -105,12 +105,12 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 .guarda{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
 .guarda svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2}
 .guarda[aria-pressed=true]{background:var(--verm);color:var(--sobre)}.guarda[aria-pressed=true] svg{fill:currentColor}
-.pin .txt{padding:11px 2px 0}
+.pin .txt{padding:8px 4px 0;cursor:pointer}
 .cta .foto{border-radius:16px 16px 0 0}.cta .vm{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;background:var(--carvao);border:1px solid var(--fio);border-top:0;border-radius:0 0 16px 16px;color:#fff;text-decoration:none;font-weight:750;font-size:16px;transition:background .2s}.cta .vm:hover{background:#2b2b30}.cta .vm svg{width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.cta .txt small{display:block;margin-top:2px}
-.pin h3{font-size:17px;font-weight:720}
+.pin h3{font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pin small{color:var(--cinza);font-size:14px}
-.pin .linha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.pin .linha b{font-size:19px;font-weight:820}
+.pin .linha{margin-top:2px}.pin .linha .pg{margin:1px 0 0;font-size:13px}
+.pin .linha>b{font-size:16px;font-weight:820}
 .quero{min-height:44px;padding:0 15px;border-radius:8px;background:var(--verm);color:var(--sobre);font-weight:740;white-space:nowrap;font-size:15px}
 .quero:hover{background:var(--verm-esc)}
 .vazio{width:100%;padding:64px 20px;text-align:center;background:var(--carvao);border-radius:16px}
@@ -198,7 +198,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
   .regua .wrap{flex-wrap:wrap;gap:4px 14px;padding:12px 0 14px;justify-content:space-between}
   .trilho{order:3;flex:1 0 100%}.trilho button{flex:0 0 50px}
   .mosaico{gap:10px}.col{gap:22px}
-  .pin h3{font-size:16px}.pin .linha{display:grid;grid-template-columns:1fr}.quero{width:100%}
+  .pin h3{font-size:14px}.pin .linha>b{font-size:15px}
   .filtros input{flex-basis:140px}
   .ficha{grid-template-columns:1fr}.gal{padding:12px 12px 0}.gal .g{aspect-ratio:1/.82}.info{padding:16px 18px 18px}
   .minis button{width:54px;height:54px}
@@ -401,7 +401,7 @@ const ALTURAS = [1, 1.5, .8, 1.25, 1.65, .9, 1.38, 1.1];
 const altura = p => p.cta ? p.alt : Math.min(p.claro ? 1.5 : 1.65, ALTURAS[(p.id * 5 + 3) % ALTURAS.length]);
 const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${mini(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}"${p.claro ? ' class="inteira"' : ""} style="aspect-ratio:1/${altura(p)}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
   <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
-  <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><div><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div><button class="quero" data-ver>Quero este</button></div></div></article>`;
+  <div class="txt" data-ver title="${p.nome}, ${cod(p)}, do ${p.num[0]} ao ${p.num[1]}"><h3>${p.nome}</h3><div class="linha"><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div></div></article>`;
 /* cartões com botão: levam para um grupo, canal ou página da loja */
 const CARTOES = window.CARTOES || [], seguro = t => String(t || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const cartao = c => `<article class="pin cta"><a class="foto" href="${seguro(c.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${c.foto}" alt="" style="aspect-ratio:1/${c.alt}" loading="lazy">${c.video ? `<video data-src="${c.video}" muted loop playsinline preload="none" tabindex="-1"></video>` : ""}</a>
