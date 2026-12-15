@@ -20,13 +20,13 @@
 .post .foto{position:relative}.post .fr{position:absolute;left:0;right:0;bottom:0;padding:38px 12px 12px;background:linear-gradient(transparent,#000d);color:#fff;font-weight:700;font-size:15px;line-height:1.3;text-align:left}
 .post .txt small{display:block;color:var(--cinza);font-size:13px}.post .tp{display:block;width:100%;text-align:left;margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--carvao);color:#fff;font-size:13px;line-height:1.3}
 .post .tp b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.post .vp{display:inline-block;margin-top:8px;color:#fff;font-weight:750;font-size:14px}
-#pastas{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(440px,calc(100% - 24px));background:#fff;color:#000;border-radius:16px;padding:14px;box-shadow:0 14px 40px #0008}
+#pastas{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;width:min(440px,calc(100% - 24px));background:#fff;color:#000;border-radius:16px;padding:14px;box-shadow:0 14px 40px #0008}
 #pastas .l{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}#pastas .l button{width:40px;height:40px;border-radius:50%;background:#eee;font-size:20px;color:#000}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid currentColor;background:none;color:inherit;font-weight:700;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--verm);border-color:var(--verm);color:var(--sobre)}
 #pastas form{display:flex;gap:8px;margin-top:10px}#pastas input{flex:1;min-width:0;min-height:44px;border:1.5px solid #888;border-radius:10px;padding:0 12px;font:inherit;color:#000;background:#fff}#pastas form button{min-height:44px;padding:0 16px;border-radius:10px;background:#000;color:#fff;font-weight:750}
 .barP{margin:4px 0 16px}.barP .bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.barP .bts .bt{min-height:44px}.barP p{color:var(--cinza);margin-top:8px;font-size:14px}
-.ficha .avisa{display:inline-flex;align-items:center;min-height:36px;margin-top:2px;padding:0;background:none;color:var(--cinza);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px;transition:color .18s}.ficha .avisa:hover,.ficha .avisa:active{color:var(--verm)}
+.ficha .acs{display:flex;gap:18px;flex-wrap:wrap}.ficha .avisa{display:inline-flex;align-items:center;min-height:36px;margin-top:2px;padding:0;background:none;color:var(--cinza);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px;transition:color .18s}.ficha .avisa:hover,.ficha .avisa:active{color:var(--verm)}
 a.bt.o,.barP .bt.o{color:#fff}a.bt.o:hover,a.bt.o:active{color:#000}
 `));
 
@@ -88,7 +88,7 @@ a.bt.o,.barP .bt.o{color:#fff}a.bt.o:hover,a.bt.o:active{color:#000}
     const f = el("form"), i = el("input"), ok = el("button", 0, "Criar"); i.placeholder = Object.keys(pastas).length ? "Nova pasta" : "Ex.: Trabalho, Presente, Corrida"; i.maxLength = 30; i.setAttribute("aria-label", "Nome da nova pasta"); f.append(i, ok);
     f.onsubmit = e => { e.preventDefault(); const n = nomeOk(i.value); if (!n) return i.focus(); pastas[n] = [...new Set([...(pastas[n] || []), id])]; salva(); i.value = ""; pinta(); prazo(); };
     i.onfocus = () => clearTimeout(fecha); i.onblur = prazo;
-    pinta(); caixa.replaceChildren(l, ch, f); caixa.hidden = false; prazo();
+    pinta(); caixa.replaceChildren(l, ch, f); const dono = document.querySelector("dialog[open]") || document.body; if (caixa.parentElement !== dono) dono.append(caixa); caixa.hidden = false; prazo();
   }
 
   const alterna0 = alterna;
@@ -130,8 +130,12 @@ a.bt.o,.barP .bt.o{color:#fff}a.bt.o:hover,a.bt.o:active{color:#000}
 
   /* ---------- avise se baixar, na ficha do tênis ---------- */
   const ficha0 = ficha;
-  ficha = (...a) => { const r = ficha0(...a); const vl = $("#prod .valor"); if (vl && !$("#prod .avisa")) { const b = el("button", "avisa", "Avise se o preço baixar"); b.type = "button"; b.dataset.k = "baixa"; vl.after(b); } return r; };
+  ficha = (...a) => { const r = ficha0(...a); const vl = $("#prod .valor"); if (vl && !$("#prod .avisa")) { const w = el("div", "acs"), g = el("button", "avisa", guard.includes(at.p.id) ? "Guardado ✓" : "Guardar"), b = el("button", "avisa", "Avise se o preço baixar");
+      g.type = b.type = "button"; g.dataset.k = "guarda"; b.dataset.k = "baixa"; g.setAttribute("aria-pressed", guard.includes(at.p.id)); w.append(g, b); vl.after(w); } return r; };
+  const guardaFicha = () => { const g = $('#prod [data-k="guarda"]'); if (!g) return; const s = guard.includes(at.p.id); g.textContent = s ? "Guardado ✓" : "Guardar"; g.setAttribute("aria-pressed", s); };
+  const ficha1 = ficha; ficha = (...a) => { const r = ficha1(...a); guardaFicha(); return r; };
   $("#prod").addEventListener("click", e => {
+    if (e.target.closest('[data-k="guarda"]')) { e.stopPropagation(); alterna(at.p.id); if (soGuard) lista(); return guardaFicha(); }
     if (!e.target.closest('[data-k="baixa"]')) return; e.stopPropagation(); const {p, n} = at;
     window.open(zap([`*${LOJA.nome.toUpperCase()}*`, "*Avise se baixar*", LINHA, `*${p.nome}*`, `Código ${cod(p)}`, ...(n ? [`Número ${n}`] : []), `Hoje: ${brl(p.v)}`, LINHA, "Me avise aqui no WhatsApp se o preço baixar."].join("\n")), "_blank", "noopener");
   }, true);

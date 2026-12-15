@@ -418,7 +418,6 @@ let atuais = [];
 const ALTURAS = [1, 1.5, .8, 1.25, 1.65, .9, 1.38, 1.1];
 const altura = p => p.cta ? p.alt : Math.min(p.claro ? 1.5 : 1.65, ALTURAS[(p.id * 5 + 3) % ALTURAS.length]);
 const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${mini(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}"${p.claro ? ' class="inteira"' : ""} style="aspect-ratio:1/${altura(p)}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
-  <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
   <div class="txt" data-ver title="${p.nome}, ${cod(p)}, do ${p.num[0]} ao ${p.num[1]}"><h3>${p.nome}</h3><div class="linha"><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div></div></article>`;
 /* cartões com botão: levam para um grupo, canal ou página da loja */
 const CARTOES = window.CARTOES || [], seguro = t => String(t || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -437,7 +436,7 @@ function monta(){
   colunas = quantas(); const c = Array.from({length:colunas}, () => ({h:0, x:[]}));
   comCartoes().forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += altura(p) + .38; });
   $("#mosaico").innerHTML = atuais.length ? c.map(k => `<div class="col">${k.x.map(p => p.cta ? cartao(p) : pin(p)).join("")}</div>`).join("")
-    : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum tênis com esses filtros"}</h3><p>${soGuard ? "Toque no coração das fotos que você gostar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
+    : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum tênis com esses filtros"}</h3><p>${soGuard ? "Abra um tênis e toque em Guardar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
 }
 function lista(){
   document.querySelectorAll("#trilho button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === numero));
