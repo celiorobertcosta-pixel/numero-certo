@@ -341,6 +341,7 @@ const LOJA = {"nome": "goodbud+", "cidade": "Goiânia", "uf": "GO", "entrega": "
 /* fotos: endereço completo, "fotos/arquivo.jpg" ou código do Unsplash · alt: altura da foto no mosaico (1 = quadrada)
    num: [do, até] · falta: números esgotados */
 /* sem tênis cadastrado, aparecem estes exemplos */
+if (window.PRODUTOS_LOJA) { const d = new Date(), hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; window.PRODUTOS_LOJA = window.PRODUTOS_LOJA.filter(p => !p.vence || p.vence >= hoje); }   /* coleção vencida some sozinha */
 const PRODUTOS = window.PRODUTOS_LOJA || [
  {id:2,nome:"Brasa",tipo:"Corrida",v:219.9,num:[34,45],falta:[41],alt:1.15,fotos:["1631087606988-a6be38fccaf6","1631542156377-473540702434"],video:"demo/v-brasa.mp4"},
  {id:3,nome:"Areia",tipo:"Casual",v:199.9,num:[34,43],falta:[],alt:.95,fotos:["1603808033192-082d6919d3e1","1603808033587-935942847de4","1603808033176-9d134e6f2c74"],video:"demo/v-areia.mp4"},
