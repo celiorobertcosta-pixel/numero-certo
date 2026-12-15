@@ -22,7 +22,7 @@ const GRUPO = Object.assign({
   let g = conv ? (salvo && salvo.id === conv.id ? salvo : conv) : salvo;
   if (g && !conv && fim(g) < Date.now() - 2 * 864e5) g = null;   // some 2 dias depois de encerrar
   grava("nc2_grupo", g);
-  PRODUTOS.forEach(p => { p.cheio = p.v; p.g = p.g > 0 && p.g < p.v ? p.g : p.v; });
+  PRODUTOS.forEach(p => { p.cheio = p.v; p.g = p.g > 0 && p.g < p.v ? p.g : p.v; if (p.so) p.v = p.g; });   // p.so = sai só em grupo (grade da fábrica)
   const ate = Math.max(...PRODUTOS.map(p => Math.floor((1 - p.g / p.cheio) * 100 + .3))), rs = `até ${ate}%`, cedo = g => { const d = new Date(g.ate + "T23:59:59"); d.setDate(d.getDate() - (GRUPO.dias - GRUPO.rapido)); return d; };
   const diaD = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
   window.sobreGrupo = `Na compra em grupo, cada par sai ${rs} mais barato, mesmo levando um só. O preço de grupo aparece em cada tênis. Precisa juntar ${GRUPO.pares} pares em até ${GRUPO.dias} dias, de qualquer modelo e número. Quem cria o grupo ganha ${um ? `${GRUPO.premio} quando ele fechar` : `${GRUPO.premioRapido} se fechar em ${GRUPO.rapido} dias, ou ${GRUPO.premio} se fechar até o dia ${GRUPO.dias}`}. A entrega é em um endereço só, o de quem criou, e em ${LOJA.cidade} é grátis.`;
@@ -69,16 +69,27 @@ const GRUPO = Object.assign({
   const cab = t => { const d = el("div", "l1"), h = el("h2", 0, t), x = el("button", "x", "×"); h.id = "gT"; x.dataset.fecha = ""; x.setAttribute("aria-label", "Fechar"); d.append(h, x); return d; };
 
   /* varejo e grupo lado a lado, na foto e na página do tênis */
-  window.linhaGrupo = p => p.g >= p.cheio ? "" : aberto() ? `<p class="pg">Sozinho, sai por <span class="num">${brl(p.cheio)}</span></p>` : `<p class="pg">Em grupo, <b class="num">${brl(p.g)}</b></p>`;
-  window.fichaGrupo = p => p.g >= p.cheio ? "" : aberto()
+  const SO = `${GRUPO.pares} pares deste modelo, na mesma cor`;
+  window.soGrupo = p => !!p.so && !aberto();
+  window.linhaGrupo = p => p.so ? `<p class="pg">${aberto() ? "Só sai com " + GRUPO.pares + " pares dele" : "Só em grupo"}</p>` : p.g >= p.cheio ? "" : aberto() ? `<p class="pg">Sozinho, sai por <span class="num">${brl(p.cheio)}</span></p>` : `<p class="pg">Em grupo, <b class="num">${brl(p.g)}</b></p>`;
+  window.fichaGrupo = p => p.so ? (aberto()
+      ? `<p class="fg">Este modelo sai direto da fábrica e só é feito quando o grupo junta <b>${SO}</b>, do ${p.num[0]} ao ${p.num[1]}. Na mensagem do pedido, diga a cor.</p>`
+      : `<div class="fg cx"><span>Só em grupo: ${SO}, do ${p.num[0]} ao ${p.num[1]}<b class="num">${brl(p.g)}</b><small>Prazo de ${GRUPO.dias} dias. Ninguém paga antes de fechar.</small></span><button class="bt b" type="button" data-grupo>Criar grupo</button></div>`)
+    : p.g >= p.cheio ? "" : aberto()
     ? `<p class="fg">Preço do seu grupo. Sozinho, sai por <span class="num">${brl(p.cheio)}</span>: você economiza <b class="num">${brl(p.cheio - p.g)}</b>.</p>`
     : `<div class="fg cx"><span>Em grupo de ${GRUPO.pares} pares<b class="num">${brl(p.g)}</b><small>Você economiza ${brl(p.cheio - p.g)}</small></span><button class="bt b" type="button" data-grupo>Criar grupo</button></div>`;
   document.addEventListener("click", e => { if (e.target.closest("[data-grupo]")) { e.stopPropagation(); criar(); } }, true);
 
+
+  /* modelo só em grupo: fora de um grupo, some o pedido avulso (WhatsApp, sacola e Pix) da página e do vídeo */
+  { const f0 = ficha; ficha = (...a) => { const r = f0(...a); if (soGrupo(at.p)) { document.querySelectorAll('#prod [data-k="zap"],#prod [data-k="add"],#prod .acoes .bt.v[disabled],#prod .acoes.solta').forEach(x => x.remove()); const t = document.querySelector("#prod .rot"); if (t) t.textContent = "Números do grupo"; } return r; };
+    const v0 = verVideo; verVideo = p => { const r = v0(p); if (soGrupo(p)) document.querySelectorAll('#vid [data-v="zap"],#vid [data-v="add"]').forEach(x => x.remove()); return r; };
+    sacola = sacola.filter(i => !soGrupo(achar(i.id)));
+  }
   /* dentro do grupo todos os preços da loja, da sacola e do pedido já saem com desconto */
   function faixa(){
     const on = aberto();
-    PRODUTOS.forEach(p => p.v = on ? p.g : p.cheio);
+    PRODUTOS.forEach(p => p.v = on || p.so ? p.g : p.cheio);
     /* na capa, a frase da entrega troca para a do grupo */
     document.querySelectorAll("[data-prazo]").forEach(x => { x.dataset.solo ??= x.textContent; x.textContent = on ? `No grupo, a entrega em ${LOJA.cidade} é grátis.` : x.dataset.solo; });
     if (faixa.on !== on) { faixa.on = on; lista(); }
