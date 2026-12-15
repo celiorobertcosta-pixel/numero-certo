@@ -79,6 +79,8 @@ const GRUPO = Object.assign({
   function faixa(){
     const on = aberto();
     PRODUTOS.forEach(p => p.v = on ? p.g : p.cheio);
+    /* na capa, a frase da entrega troca para a do grupo */
+    document.querySelectorAll("[data-prazo]").forEach(x => { x.dataset.solo ??= x.textContent; x.textContent = on ? `No grupo, a entrega em ${LOJA.cidade} é grátis.` : x.dataset.solo; });
     if (faixa.on !== on) { faixa.on = on; lista(); }
     const w = el("div", "wrap"), tx = el("div"), bs = el("div", "bts"), p = el("p");
     if (!g) {
@@ -127,4 +129,10 @@ const GRUPO = Object.assign({
     if (!dlg.open) dlg.showModal();
   }
   faixa(); setInterval(() => dlg.open || faixa(), 6e5);
+  /* quem chega pelo convite cai direto no grupo, sem precisar rolar a capa */
+  if (conv && !g.meu && aberto() && !par.get("p") && !par.get("c")) {
+    let mexeu = false; const vai = () => { if (mexeu) return; const h = document.querySelector(".topo")?.offsetHeight || 0; scrollTo({top: Math.max(0, sec.getBoundingClientRect().top + scrollY - h), behavior: "instant"}); };
+    requestAnimationFrame(vai); addEventListener("load", vai, {once: true});
+    ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, () => mexeu = true, {once: true, passive: true}));
+  }
 })();
