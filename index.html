@@ -239,6 +239,24 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .tema *{font-stretch:100%!important}.tema #chuva{opacity:.6}.tema .poste b{font-size:clamp(88px,min(10.6vw,18svh),172px);line-height:1;padding:14px 0 12px;margin:0 -12%}
 @media(max-width:819px){.tema .poste b{font-size:102px}}@media(max-width:359px){.tema .poste b{font-size:82px}}@media(max-height:480px) and (orientation:landscape){.tema .poste b{font-size:78px}.tema .poste::after{width:60%;margin-bottom:8px}}
 .tema .cta .foto,.tema .cta .foto img{border-radius:24px 24px 0 0}.tema .cta .vm{border-radius:0 0 24px 24px;background:var(--c2);color:var(--s2);border-color:var(--c2)}.tema .cta .vm:hover{background:var(--c2e)}
+
+/* botões menores e discretos; mudam de cor ao passar o mouse ou ao tocar */
+button,.bt,a.bt{-webkit-tap-highlight-color:transparent}
+.bt,.quero,.topo button,.tipos button,.trilho button,.tam button,.guarda,.x,.iabt,#zapFlu,.chips button,.reel,.post .tp{transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.bt{min-height:42px;padding:0 18px;font-size:15px;font-weight:700}.bt:active,.tipos button:active,.trilho button:active,.topo button:active,.guarda:active,.iabt:active,.chips button:active{transform:scale(.96)}
+.bt.v:hover,.bt.v:active{background:var(--verm-esc)}
+.bt.o{border-width:1px}.bt.o:hover,.bt.o:active{background:#fff;color:#000;border-color:#fff}
+.bt.b:hover,.bt.b:active{background:var(--verm);color:var(--sobre)}
+.topo button{min-height:38px;padding:0 13px;font-size:14px}.topo button:hover,.topo button:active{background:var(--verm);color:var(--sobre)}
+.tipos button{min-height:38px;padding:0 14px;font-size:14px}.tipos button:hover,.tipos button:active{background:var(--fio);color:#fff}
+.trilho button{height:40px;flex-basis:42px;font-size:15px}.trilho button:hover,.trilho button:active{background:var(--verm);color:var(--sobre)}
+.guarda{width:36px;height:36px;right:8px;top:8px}.guarda svg{width:17px}.guarda:hover,.guarda:active{background:var(--verm);color:var(--sobre)}
+.x{width:38px;height:38px;font-size:19px}.x:hover,.x:active{background:var(--verm);color:var(--sobre)}
+.iabt{min-height:42px;padding:0 16px;font-size:14px;right:72px;bottom:calc(16px + env(safe-area-inset-bottom))}.iabt:hover,.iabt:active{background:var(--verm);color:var(--sobre)}
+#zapFlu{width:48px;height:48px}#zapFlu svg{width:24px;height:24px}#zapFlu:hover,#zapFlu:active{background:#1da851}
+.chips button:hover,.chips button:active{border-color:var(--verm);color:var(--verm)}.chips button[aria-pressed=true]:hover{color:var(--sobre)}
+.post .tp:hover,.post .tp:active{background:var(--verm);color:var(--sobre)}
+@media(max-width:699px){.trilho button{flex:0 0 42px}.bt{padding:0 14px}}
 </style>
 <script>/* foto que falha no 4G tenta de novo até 3 vezes */
 addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const n=+(i.dataset.t||0);if(n>2)return;i.dataset.t=n+1;const u=new URL(i.src);u.searchParams.set("r",n+1);setTimeout(()=>{i.src=u.href},700*(n+1))},true)</script>
@@ -404,13 +422,13 @@ const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${
   <div class="txt" data-ver title="${p.nome}, ${cod(p)}, do ${p.num[0]} ao ${p.num[1]}"><h3>${p.nome}</h3><div class="linha"><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div></div></article>`;
 /* cartões com botão: levam para um grupo, canal ou página da loja */
 const CARTOES = window.CARTOES || [], seguro = t => String(t || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-const cartao = c => `<article class="pin cta"><a class="foto" href="${seguro(c.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${c.foto}" alt="" style="aspect-ratio:1/${c.alt}" loading="lazy">${c.video ? `<video data-src="${c.video}" muted loop playsinline preload="none" tabindex="-1"></video>` : ""}</a>
+const cartao = c => c.tipo === "post" ? (window.postPin ? postPin(c) : "") : `<article class="pin cta"><a class="foto" href="${seguro(c.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${c.foto}" alt="" style="aspect-ratio:1/${c.alt}" loading="lazy">${c.video ? `<video data-src="${c.video}" muted loop playsinline preload="none" tabindex="-1"></video>` : ""}</a>
   <a class="vm" href="${seguro(c.link)}" target="_blank" rel="noopener" aria-label="${seguro(c.botao)}: ${seguro(c.titulo)}">${seguro(c.botao)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   <div class="txt"><h3>${seguro(c.titulo)}</h3>${c.texto ? `<small>${seguro(c.texto)}</small>` : ""}</div></article>`;
 function comCartoes(){
   if (soGuard || tipo || $("#busca").value.trim() || !atuais.length) return atuais;
   const r = [...atuais]; let a = 2, b = 9;
-  CARTOES.forEach(c => { const i = c.pos === "meio" ? b : a; r.splice(Math.min(i, r.length), 0, {...c, cta:1}); if (c.pos === "meio") b += 8; else { a += 5; b++; } });
+  CARTOES.forEach((c, ix) => { const i = c.pos === "meio" ? b : a; r.splice(Math.min(i, r.length), 0, {...c, ix, cta:1}); if (c.pos === "meio") b += 8; else { a += 5; b++; } });
   return r;
 }
 let colunas = 0;
@@ -423,7 +441,7 @@ function monta(){
 }
 function lista(){
   document.querySelectorAll("#trilho button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === numero));
-  const base = PRODUTOS.filter(p => soGuard ? guard.includes(p.id) : !numero || tem(p, numero));
+  const base = PRODUTOS.filter(p => soGuard ? guard.includes(p.id) && (!window.pastaAtiva?.() || pastaAtiva().includes(p.id)) : !numero || tem(p, numero));
   const cols = [...new Set(base.map(p => p.col).filter(Boolean))].map(c => "c:" + c), tipos = [...cols, ...new Set(base.map(p => p.tipo))]; if (!tipos.includes(tipo)) tipo = "";
   $("#tipos").innerHTML = ["", ...tipos].map(t => `<button data-t="${t}" aria-pressed="${t === tipo}"${t.startsWith("c:") ? ' class="cole"' : ""}>${t.replace("c:", "") || "Todos"}</button>`).join("");
   const q = limpa($("#busca").value.trim()), o = $("#ordem").value;
@@ -450,7 +468,7 @@ $("#copiaLink").onclick = () => copiar(link("?n=" + numero), `Link do ${numero} 
 addEventListener("resize", () => { if (quantas() !== colunas) { monta(); vigia(); } });
 
 
-/* vídeo de até 15 s: roda mudo no mosaico só enquanto aparece; ao tocar, abre grande com os botões por cima */
+/* vídeo de até 30 s: roda mudo no mosaico só enquanto aparece; ao tocar, abre grande com os botões por cima */
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
 const semAuto = () => matchMedia("(prefers-reduced-motion:reduce)").matches || navigator.connection?.saveData;
 const olho = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(({target:v, isIntersecting:ve}) => {
@@ -638,6 +656,7 @@ const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);
 </script>
 <script src="bilhete.js"></script>
 <script src="grupo.js"></script>
+<script src="social.js"></script>
 <script src="ia.js"></script>
 </body>
 </html>
