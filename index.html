@@ -100,6 +100,7 @@ h1{font-size:clamp(40px,4.9vw,78px);font-weight:900;font-stretch:118%;letter-spa
 .pin{position:relative}
 .pin .foto{display:block;width:100%;border-radius:16px;overflow:hidden;background:var(--carvao)}
 .pin .foto img{object-fit:cover;transition:transform .45s}
+.pin .foto img.inteira{object-fit:contain;background:#fff}
 @media(hover:hover){.pin:hover .foto img{transform:scale(1.04)}}
 .guarda{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
 .guarda svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2}
@@ -394,7 +395,11 @@ $("#trilho").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { c
 
 /* mosaico */
 let atuais = [];
-const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${mini(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}" style="aspect-ratio:1/${p.alt}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
+/* mosaico com alturas variadas, como no Pinterest: cada tênis tem sempre a mesma altura (vem do código).
+   Foto de fundo branco fica inteira sobre o branco; foto com cenário preenche o card. */
+const ALTURAS = [1, 1.5, .8, 1.25, 1.65, .9, 1.38, 1.1];
+const altura = p => p.cta ? p.alt : Math.min(p.claro ? 1.5 : 1.65, ALTURAS[(p.id * 5 + 3) % ALTURAS.length]);
+const pin = p => `<article class="pin" data-id="${p.id}"><button class="foto" ${p.video ? `data-video aria-label="Ver vídeo do ${p.nome}"` : `data-ver aria-label="Ver ${p.nome}"`}><img src="${mini(p.fotos[0], 560, 560 * p.alt)}" alt="Tênis ${p.nome}"${p.claro ? ' class="inteira"' : ""} style="aspect-ratio:1/${altura(p)}" loading="lazy">${p.video ? `<video data-src="${p.video}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play">${PLAY}</span>` : ""}</button>
   <button class="guarda" data-g aria-label="Guardar ${p.nome}" aria-pressed="${guard.includes(p.id)}">${CORACAO}</button>
   <div class="txt"><h3>${p.nome}</h3><small>${cod(p)}, do ${p.num[0]} ao ${p.num[1]}</small><div class="linha"><div><b class="num">${brl(p.v)}</b>${window.linhaGrupo?.(p) || ""}</div><button class="quero" data-ver>Quero este</button></div></div></article>`;
 /* cartões com botão: levam para um grupo, canal ou página da loja */
@@ -412,7 +417,7 @@ let colunas = 0;
 const quantas = () => innerWidth < 700 ? 2 : innerWidth < 1050 ? 3 : innerWidth < 1400 ? 4 : 5;
 function monta(){
   colunas = quantas(); const c = Array.from({length:colunas}, () => ({h:0, x:[]}));
-  comCartoes().forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += p.alt + .38; });
+  comCartoes().forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += altura(p) + .38; });
   $("#mosaico").innerHTML = atuais.length ? c.map(k => `<div class="col">${k.x.map(p => p.cta ? cartao(p) : pin(p)).join("")}</div>`).join("")
     : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum tênis com esses filtros"}</h3><p>${soGuard ? "Toque no coração das fotos que você gostar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
 }
