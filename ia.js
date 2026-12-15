@@ -24,7 +24,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
   const bt = el("button", "iabt", "Me ajuda a escolher"), dlg = el("dialog"); dlg.id = "ia"; dlg.setAttribute("aria-labelledby", "iaT");
   const topo = el("div", "iat"), tt = el("div"), h = el("h2", 0, "Eu acho o seu par"), x = el("button", "x", "×"), chat = el("div", "iac"), f = el("form", "iaf"), inp = el("input"), env = el("button", "bt v", "Enviar");
   h.id = "iaT"; x.setAttribute("aria-label", "Fechar"); x.onclick = () => dlg.close(); tt.append(h, el("p", 0, "Assistente virtual da loja")); topo.append(tt, x);
-  chat.setAttribute("role", "log"); chat.setAttribute("aria-live", "polite"); inp.placeholder = `Ex.: tênis 39 para caminhar`; inp.maxLength = 300; inp.setAttribute("aria-label", "Sua mensagem"); inp.autocomplete = "off"; inp.enterKeyHint = "send";
+  chat.setAttribute("role", "log"); chat.setAttribute("aria-live", "polite"); inp.placeholder = `Ex.: rasteira 36 ou tênis 39 para caminhar`; inp.maxLength = 300; inp.setAttribute("aria-label", "Sua mensagem"); inp.autocomplete = "off"; inp.enterKeyHint = "send";
   f.append(inp, env); if (VENDEDORA.ia) f.append(el("p", 0, "Respostas por inteligência artificial. Não envie senha nem documento."));
   dlg.append(topo, chat, f); document.body.append(bt, dlg); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
@@ -51,7 +51,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
   const R = window.REGRAS?.respostas || [], regra = re => R.find(x => re.test(limpa(x.a)))?.r, ds = LOJA.desconto || {};
   const loja = (a, re, zap) => { const r = regra(re); return r ? {texto: r} : {texto: `Essa resposta eu prefiro que venha da loja, para não te dizer nada errado sobre ${a}.`, zap: `Oi! Tenho uma dúvida sobre ${a}.`, zapTexto: "Perguntar à loja", sabe: false}; };
   const FALAS = [
-    [/\b(grupo|grupos|anfitri\w*|convid\w*|juntar (os )?amigos)\b/, () => window.sobreGrupo ? {texto: sobreGrupo, chips: ["Ver tênis para mim"]} : {texto: `Hoje a loja não tem compra em grupo.${ds.porPar ? ` Mas levando ${ds.apartir} pares ou mais, cada um sai ${brl(ds.porPar)} mais barato.` : ""}`}],
+    [/\b(grupo|grupos|anfitri\w*|convid\w*|juntar (os )?amigos)\b/, () => window.sobreGrupo ? {texto: sobreGrupo, chips: ["Ver opções para mim"]} : {texto: `Hoje a loja não tem compra em grupo.${ds.porPar ? ` Mas levando ${ds.apartir} pares ou mais, cada um sai ${brl(ds.porPar)} mais barato.` : ""}`}],
     [/\bdesconto\b/, () => ({texto: "Dentro do grupo os preços já aparecem com o desconto, mesmo levando um par só."}), () => window.emGrupo?.()],
     [/\b(confianca|confiavel|golpe|seguro|segura|seguranca|verdade)\b/, () => ({texto: regra(/confianca|seguranca/) || "Boa pergunta. Aqui você fala com a loja no WhatsApp antes, só paga depois que ela confirmar o seu par e tem 7 dias após receber para desistir.", zap: "Oi! Vim pelo site e quero conhecer a loja antes de comprar.", zapTexto: "Falar com a loja"})],
     [/desconto.*\b(um|1)\b( so| unico)? par\b|\b(um|1)\b( so| unico)? par\b.*desconto/, () => ({texto: `Para um par só, o preço é o da foto.${ds.porPar ? ` Levando ${ds.apartir}, cada um sai ${brl(ds.porPar)} mais barato. Dá para juntar com o de alguém da família.` : ""}`})],
@@ -101,13 +101,13 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
     const c = o.presente ? "Para acertar no presente" : /entrevista/.test(o.s) ? "Para chegar bem na entrevista" : /trabalh/.test(o.s) ? "Para o trabalho" : o.tipo === "Infantil" ? "Para a criança" : o.tipo === "Corrida" ? "Para o treino" : ""; if (c) mem.cena = c;
     if (achou) return {texto: mem.n ? (tem(achou, mem.n) ? `O ${achou.nome} tem no ${mem.n}. A loja confirma o par antes de você pagar.` : (mem.n >= achou.num[0] && mem.n <= achou.num[1] ? `O ${achou.nome} está esgotado no ${mem.n}. Posso mostrar parecidos no seu número.` : `O ${achou.nome} não vem no ${mem.n}. Ele vai do ${achou.num[0]} ao ${achou.num[1]}.`)) : `Este é o ${achou.nome}. Que número você usa?`, produtos: [achou], chips: mem.n ? ["Ver outros parecidos"] : ["37", "39", "41"]};
     const sig = o.s.match(/[a-z0-9]{5,}/g) || [], outra = !FALAS.some(([r]) => r.test(o.s)) && R.find(x => { const q = limpa(x.a).match(/[a-z0-9]{5,}/g) || []; return q.length && q.filter(k => sig.includes(k)).length >= Math.min(2, q.length); });
-    if (outra) return {texto: outra.r, chips: ["Ver tênis para mim"]};
+    if (outra) return {texto: outra.r, chips: ["Ver opções para mim"]};
     const pediu = o.n || o.max || o.tipo || o.ordem || o.outros || o.presente || o.livre, fl = FALAS.find(([r, , se]) => r.test(o.s) && (!se || se()));
-    if (fl) { const a = fl[1](); if (!(a.segue && pediu)) return {chips: ["Ver tênis para mim"], ...a}; o.antes = a.texto.split(". ")[0] + "."; }
+    if (fl) { const a = fl[1](); if (!(a.segue && pediu)) return {chips: ["Ver opções para mim"], ...a}; o.antes = a.texto.split(". ")[0] + "."; }
     const ver = /\b(ver|mostr\w*|quero|tem|sugest\w*|indica\w*|recomenda\w*|tenis|sapato)\b/.test(o.s);
     if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(o.s) && !pediu) return {texto: "Oi! Me conta: que número você usa e para que é o tênis?", chips: ["É para trabalhar", "É presente", "É para criança"]};
     if (/\b(obrigad\w*|valeu|brigad\w*)\b/.test(o.s) && !pediu) return {texto: "Eu que agradeço. Se bater dúvida, estou aqui."};
-    if (!pediu && !ver) return {texto: "Essa eu não sei responder direito, e não vou chutar. Me diga seu número e até quanto quer gastar, ou fale com a loja.", zap: `Oi! Tenho uma dúvida: ${t}`, zapTexto: "Perguntar à loja", chips: ["Ver tênis para mim"]};
+    if (!pediu && !ver) return {texto: "Essa eu não sei responder direito, e não vou chutar. Me diga seu número e até quanto quer gastar, ou fale com a loja.", zap: `Oi! Tenho uma dúvida: ${t}`, zapTexto: "Perguntar à loja", chips: ["Ver opções para mim"]};
     if (o.presente && !mem.n) return {texto: "Que presente bom. Quem ganha usa que número?\n\nSe não souber sem estragar a surpresa, olhe a etiqueta na língua de um tênis que a pessoa já usa.", chips: ["37", "39", "41"]};
     if (!mem.n) return {texto: (o.antes ? o.antes + " " : "") + (mem.tipo === "Infantil" ? "Que número a criança usa? Se não souber, meça o pé e me diga em centímetros." : "Boa. Que número você usa?"), chips: mem.tipo === "Infantil" ? ["22", "26", "30", "Não sei o número"] : ["37", "39", "41", "Não sei meu número"]};
 

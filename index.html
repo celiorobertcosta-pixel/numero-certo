@@ -6,10 +6,10 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="goodbud+">
 <meta name="theme-color" content="#000000">
-<title>goodbud+ · Tênis do 26 ao 48</title>
+<title>goodbud+ · Calçados do 26 ao 48</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="goodbud+ · Tênis do 26 ao 48">
+<meta property="og:title" content="goodbud+ · Calçados do 26 ao 48">
 <meta property="og:description" content="Escolha seu número, toque na foto e peça pelo WhatsApp.">
 <meta property="og:image" content="https://celiorobertcosta-pixel.github.io/numero-certo/previa-loja.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://celiorobertcosta-pixel.github.io/numero-certo/">
@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("nc2_tema")==="claro")document.documentElement.classList.add("luz")}catch(e){}</script>
 <style>
 :root{--preto:#000000;--carvao:#19191c;--fio:#34343a;--branco:#fff;--cinza:#b4b4bd;--verm:#ff7928;--verm-esc:#cc6120;--sobre:#000000;--vivo:#ff7928;--logo:44px;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -257,6 +258,36 @@ body .iabt{min-height:42px;padding:0 16px;font-size:14px;right:72px;bottom:calc(
 .chips button:hover,.chips button:active{border-color:var(--verm);color:var(--verm)}.chips button[aria-pressed=true]:hover{color:var(--sobre)}
 .post .tp:hover,.post .tp:active{background:var(--verm);color:var(--sobre)}
 @media(max-width:699px){.trilho button{flex:0 0 42px}.bt{padding:0 14px}}
+
+/* ===== TEMA CLARO (botão ☀/☾ no topo; a escolha fica guardada no aparelho) ===== */
+html.luz{--preto:#f6f5f2;--carvao:#fff;--fio:#e3e3e8;--branco:#16161a;--cinza:#5b5b64;color-scheme:light}
+html.luz .tema{--carvao:#fff}
+html.luz select{background-image:linear-gradient(45deg,transparent 50%,#16161a 50%),linear-gradient(135deg,#16161a 50%,transparent 50%)!important}
+html.luz :focus-visible{outline-color:#16161a}
+html.luz .marca,html.luz .cta .vm,html.luz .tm li b,html.luz .chama .prazo,html.luz .pz b,html.luz .pdI b,html.luz dialog{color:var(--branco)}
+html.luz .chama p,html.luz .heroi.rec span,html.luz .tm li,html.luz .pdI li,html.luz #prod .pz[style]{color:#3d3d45!important}
+html.luz .topo{box-shadow:0 1px 0 var(--fio)}
+html.luz .topo .sac,html.luz .bt.b,html.luz .aviso,html.luz .trilho button[aria-pressed=true],html.luz .tipos button[aria-pressed=true],html.luz .tam button[aria-pressed=true]{background:#16161a;color:#fff;border-color:#16161a}
+html.luz .bt.o:hover,html.luz .bt.o:active{background:#16161a;color:#fff;border-color:#16161a}
+html.luz a.bt.o{color:var(--branco)}
+html.luz .minis button[aria-pressed=true],html.luz .tam button:hover:not(:disabled){border-color:#16161a}
+html.luz .tam button:disabled{color:#a3a3ab}
+html.luz .tm li,html.luz .fg,html.luz .pdN{background:#efeff2}
+html.luz .cta .vm:hover{background:#ececf0}
+html.luz dialog:not(#vid){background:#fff}
+html.luz .info .acoes{background:#fff}
+html.luz .x:hover{background:#d6d6dc}
+html.luz .tipos button:hover,html.luz .tipos button:active{background:var(--fio);color:var(--branco)}
+html.luz .tema .tipos button[aria-pressed=true]{background:var(--verm);color:var(--sobre)}
+html.luz .tema .tam button[aria-pressed=true]{background:var(--c2);border-color:var(--c2);color:var(--s2)}
+html.luz .tema .topo:not(.claro) .sac,html.luz .tema .bt.b{background:var(--c2);color:var(--s2)}
+html.luz .pin .pg b,html.luz #grupo p b,html.luz .post .tp,html.luz .post .vp,html.luz a.bt.o,html.luz .barP .bt.o,html.luz .ias button,html.luz .ias a{color:var(--branco)}
+html.luz .fg{color:#3d3d45}
+html.luz .gru{background:#16161a;color:#fff}html.luz .gru p b{color:#fff}html.luz .gru .bt.o{border-color:#fff;color:#fff}html.luz .gru .bt.o:hover{background:#fff;color:#000}html.luz .cxs i{border-color:#fff}
+html.luz .post .tp{background:#efeff2}
+html.luz #ia{background:#fff;color:var(--branco)}html.luz .iam.l,html.luz .iap button{background:#efeff2}html.luz .iam.c{background:#16161a;color:#fff}html.luz .ias :is(button,a):hover{border-color:#16161a}
+html.luz .iabt{background:#16161a;color:#fff}
+#temaBt{min-width:44px;padding:0!important;font-size:18px;line-height:1}
 </style>
 <script>/* foto que falha no 4G tenta de novo até 3 vezes */
 addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const n=+(i.dataset.t||0);if(n>2)return;i.dataset.t=n+1;const u=new URL(i.src);u.searchParams.set("r",n+1);setTimeout(()=>{i.src=u.href},700*(n+1))},true)</script>
@@ -264,6 +295,7 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
 <body class="tema">
 <header class="topo"><div class="wrap">
   <a class="marca" href="#inicio"><img src="logo.webp" alt="goodbud+"></a>
+  <button id="temaBt" type="button" aria-label="Mudar para o tema claro" title="Tema claro ou escuro">☀</button>
   <button id="verGuard">Guardados <span class="num" id="qGuard"></span></button>
   <button class="sac" id="abreSac">Sacola <span class="num" id="qSac"></span></button>
 </div></header>
@@ -273,7 +305,7 @@ addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const 
   <div class="wrap">
     <div class="poste" aria-hidden="true"><b>good</b><i></i></div>
     <button class="heroi" id="heroi" aria-label="Ver tênis em destaque"></button>
-    <div class="chama"><h1>Calçou, <i>esqueceu.</i></h1><p>De tão leve, você nem lembra que está de tênis. <span>Macio no passo, fresco no pé.</span> Do 26 ao 48.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os tênis</a></div>
+    <div class="chama"><h1>Calçou, <i>esqueceu.</i></h1><p>De tão leve, você nem lembra o que está calçando. <span>Macio no passo, fresco no pé.</span> Do 26 ao 48.</p><p class="prazo" data-prazo></p><a class="bt b" href="#catalogo">Ver os calçados</a></div>
   </div>
 </section>
 <section class="regua" aria-label="Escolha seu número"><div class="wrap">
@@ -344,7 +376,7 @@ const FABRICA = fechaDia < 0 ? {entrega: "Sai direto da fábrica", entregaRegra:
 const DOGRUPO = {entrega: `Entrega grátis em ${LOJA.cidade}, em um endereço só`, entregaRegra: "Todos os pares vão para quem criou o grupo. Outra cidade, a loja informa o frete."};
 const PRONTA = {entrega: LOJA.entrega, entregaRegra: LOJA.entregaRegra};
 if (PRODUTOS.every(p => p.fab)) Object.assign(LOJA, FABRICA);
-else if (PRODUTOS.some(p => p.fab)) Object.assign(LOJA, {entrega: "O prazo aparece na página de cada tênis", entregaRegra: `Uns saem de ${LOJA.cidade} e outros direto da fábrica.`});
+else if (PRODUTOS.some(p => p.fab)) Object.assign(LOJA, {entrega: "O prazo aparece na página de cada calçado", entregaRegra: `Uns saem de ${LOJA.cidade} e outros direto da fábrica.`});
 const prazo = ps => window.emGrupo?.() ? DOGRUPO : ps.some(p => p.fab) ? FABRICA : PRONTA;
 /* medida do próprio modelo, quando a fábrica mandou a tabela */
 const cmBr = c => String(c).replace(".", ",") + " cm", lerCm = v => parseFloat(String(v).replace(",", "."));
@@ -436,7 +468,7 @@ function monta(){
   colunas = quantas(); const c = Array.from({length:colunas}, () => ({h:0, x:[]}));
   comCartoes().forEach(p => { const m = c.reduce((a, b) => b.h < a.h - .01 ? b : a); m.x.push(p); m.h += altura(p) + .38; });
   $("#mosaico").innerHTML = atuais.length ? c.map(k => `<div class="col">${k.x.map(p => p.cta ? cartao(p) : pin(p)).join("")}</div>`).join("")
-    : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum tênis com esses filtros"}</h3><p>${soGuard ? "Abra um tênis e toque em Guardar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
+    : `<div class="vazio"><h3>${soGuard ? "Nada guardado ainda" : "Nenhum calçado com esses filtros"}</h3><p>${soGuard ? "Abra um calçado e toque em Guardar." : "Tente outro nome ou veja todos."}</p><button class="bt b" id="limpar">Ver todos</button></div>`;
 }
 function lista(){
   document.querySelectorAll("#trilho button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === numero));
@@ -447,7 +479,7 @@ function lista(){
   atuais = base.filter(p => (!tipo || p.tipo === tipo || "c:" + p.col === tipo || (tipo.startsWith("g:") && (p.pub === tipo.slice(2) || p.pub === "Unissex"))) && (!q || limpa(`${p.nome} ${cod(p)} ${p.tipo} ${p.col || ""} ${p.pub || ""}`).includes(q)));
   if (!o && tipo.startsWith("g:")) { const s = atuais.filter(p => p.pub !== "Unissex"), u = atuais.filter(p => p.pub === "Unissex"); atuais = []; for (let i = 0; i < Math.max(s.length, u.length); i++) { if (s[i]) atuais.push(s[i]); if (u[i]) atuais.push(u[i]); } }   /* no filtro Feminino/Masculino, os exclusivos vêm intercalados com os unissex */
   if (o) atuais = [...atuais].sort((a, b) => o === "menor" ? a.v - b.v : b.v - a.v);
-  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : tipo.startsWith("c:") ? tipo.slice(2) : tipo.startsWith("g:") ? tipo.slice(2) : "Todos os tênis";
+  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : tipo.startsWith("c:") ? tipo.slice(2) : tipo.startsWith("g:") ? tipo.slice(2) : "Todos os calçados";
   $("#conta").textContent = `${atuais.length} ${atuais.length === 1 ? "modelo" : "modelos"}`;
   $("#copiaLink").textContent = `Copiar link do ${numero}`; $("#copiaLink").style.display = numero && !soGuard ? "" : "none";
   monta(); contas(); vigia();
@@ -536,7 +568,7 @@ const gratis = () => LOJA.gratis > 0 && pares() >= LOJA.gratis;
 const semTaxa = () => LOJA.taxa > 0 ? ` Esse valor não inclui a entrega em ${LOJA.cidade} (${brl(LOJA.taxa)}).` : " O frete é combinado à parte.";
 function verSacola(foco){
   const t = $("#sacola .rola")?.scrollTop || 0, cab = `<div class="l1"><h2>Sacola</h2><button class="x" data-fecha aria-label="Fechar">×</button></div>`;
-  if (!sacola.length) { $("#sacola").innerHTML = cab + `<div class="rola"><div class="vazio" style="margin-top:22px"><h3>Sua sacola está vazia</h3><p>Use a sacola para pedir vários pares de uma vez.</p><button class="bt b" data-fecha>Ver os tênis</button></div></div>`; return; }
+  if (!sacola.length) { $("#sacola").innerHTML = cab + `<div class="rola"><div class="vazio" style="margin-top:22px"><h3>Sua sacola está vazia</h3><p>Use a sacola para pedir vários pares de uma vez.</p><button class="bt b" data-fecha>Ver os calçados</button></div></div>`; return; }
   $("#sacola").innerHTML = cab + `<div class="rola">${sacola.map((i, x) => { const p = achar(i.id); return `<div class="li"><img src="${mini(p.fotos[0], 160, 160)}" alt=""><div><b>${p.nome}</b><small>${cod(p)}, número ${i.n}</small><div class="qtd num"><button data-s="${x}-" aria-label="${i.q === 1 ? "Remover" : "Menos um"} ${p.nome}">−</button><span>${i.q}</span><button data-s="${x}+" aria-label="Mais um ${p.nome}">+</button></div></div><b class="num">${brl(p.v * i.q)}</b></div>`; }).join("")}
     ${LOJA.entrega ? `<p class="pz"><b>${daSac().entrega}.</b> ${daSac().entregaRegra}</p>` : ""}</div>
     <div class="pe">${desconto() ? `<div class="tot dsc"><span>Desconto por levar ${pares()} pares</span><span class="num">−${brl(desconto())}</span></div>` : ""}<div class="tot"><span>${pares()} ${pares() === 1 ? "par" : "pares"}</span><b class="num">${brl(total())}</b></div>${LOJA.gratis && !window.emGrupo?.() ? `<p class="fg${gratis() ? " ok" : ""}">${gratis() ? `Entrega grátis em ${LOJA.cidade}` : (LOJA.gratis - pares() === 1 ? "Falta 1 par" : `Faltam ${LOJA.gratis - pares()} pares`) + ` para a entrega grátis em ${LOJA.cidade}`}</p>` : ""}<button class="bt v" id="enviar">Pedir no WhatsApp</button>${botaoPix(total(), gratis() ? "" : semTaxa())}</div>`;
@@ -655,6 +687,12 @@ if (Number.isInteger(pg) && pg > 0 && pg < 1e7 && pix(1, "X")) {
 const pUrl = achar(Number(par.get("p"))); if (pUrl) abrir(pUrl);
 </script>
 <script src="bilhete.js"></script>
+<script>
+(() => { const b = document.getElementById("temaBt"), mc = document.querySelector('meta[name="theme-color"]'), escuro = mc?.content;
+  const pinta = () => { const c = document.documentElement.classList.contains("luz"); b.textContent = c ? "☾" : "☀"; b.setAttribute("aria-label", c ? "Mudar para o tema escuro" : "Mudar para o tema claro"); if (mc) mc.content = c ? "#f6f5f2" : escuro; };
+  b.onclick = () => { const c = document.documentElement.classList.toggle("luz"); try { localStorage.setItem("nc2_tema", c ? "claro" : "escuro"); } catch (e) {} pinta(); };
+  pinta(); })();
+</script>
 <script src="grupo.js"></script>
 <script src="social.js"></script>
 <script src="ia.js"></script>
