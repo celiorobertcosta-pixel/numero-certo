@@ -441,12 +441,13 @@ function monta(){
 function lista(){
   document.querySelectorAll("#trilho button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === numero));
   const base = PRODUTOS.filter(p => soGuard ? guard.includes(p.id) && (!window.pastaAtiva?.() || pastaAtiva().includes(p.id)) : !numero || tem(p, numero));
-  const cols = [...new Set(base.map(p => p.col).filter(Boolean))].map(c => "c:" + c), tipos = [...cols, ...new Set(base.map(p => p.tipo))]; if (!tipos.includes(tipo)) tipo = "";
-  $("#tipos").innerHTML = ["", ...tipos].map(t => `<button data-t="${t}" aria-pressed="${t === tipo}"${t.startsWith("c:") ? ' class="cole"' : ""}>${t.replace("c:", "") || "Todos"}</button>`).join("");
+  const cols = [...new Set(base.map(p => p.col).filter(Boolean))].map(c => "c:" + c), pubs = ["Feminino", "Masculino"].filter(g => base.some(p => p.pub === g)).map(g => "g:" + g), tipos = [...pubs, ...cols, ...new Set(base.map(p => p.tipo))]; if (!tipos.includes(tipo)) tipo = "";
+  $("#tipos").innerHTML = ["", ...tipos].map(t => `<button data-t="${t}" aria-pressed="${t === tipo}"${t.startsWith("c:") ? ' class="cole"' : t.startsWith("g:") ? ' class="pub"' : ""}>${t.replace(/^[cg]:/, "") || "Todos"}</button>`).join("");
   const q = limpa($("#busca").value.trim()), o = $("#ordem").value;
-  atuais = base.filter(p => (!tipo || p.tipo === tipo || "c:" + p.col === tipo) && (!q || limpa(`${p.nome} ${cod(p)} ${p.tipo} ${p.col || ""}`).includes(q)));
+  atuais = base.filter(p => (!tipo || p.tipo === tipo || "c:" + p.col === tipo || (tipo.startsWith("g:") && (p.pub === tipo.slice(2) || p.pub === "Unissex"))) && (!q || limpa(`${p.nome} ${cod(p)} ${p.tipo} ${p.col || ""} ${p.pub || ""}`).includes(q)));
+  if (!o && tipo.startsWith("g:")) { const s = atuais.filter(p => p.pub !== "Unissex"), u = atuais.filter(p => p.pub === "Unissex"); atuais = []; for (let i = 0; i < Math.max(s.length, u.length); i++) { if (s[i]) atuais.push(s[i]); if (u[i]) atuais.push(u[i]); } }   /* no filtro Feminino/Masculino, os exclusivos vêm intercalados com os unissex */
   if (o) atuais = [...atuais].sort((a, b) => o === "menor" ? a.v - b.v : b.v - a.v);
-  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : tipo.startsWith("c:") ? tipo.slice(2) : "Todos os tênis";
+  $("#titulo").textContent = soGuard ? "Seus guardados" : numero ? `Tem no ${numero}` : tipo.startsWith("c:") ? tipo.slice(2) : tipo.startsWith("g:") ? tipo.slice(2) : "Todos os tênis";
   $("#conta").textContent = `${atuais.length} ${atuais.length === 1 ? "modelo" : "modelos"}`;
   $("#copiaLink").textContent = `Copiar link do ${numero}`; $("#copiaLink").style.display = numero && !soGuard ? "" : "none";
   monta(); contas(); vigia();
